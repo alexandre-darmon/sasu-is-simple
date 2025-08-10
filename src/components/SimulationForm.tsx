@@ -142,13 +142,11 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
 
       {data.result > 0 && (
         <>
-          <div className="border rounded-lg p-4">
-            <div className="flex justify-between items-center">
-              <span className="font-medium">Résultat avant impôts :</span>
-              <span className="text-xl font-bold text-accent">
-                {formatNumber(data.result)} €
-              </span>
-            </div>
+          <div className="flex justify-end items-center space-x-2">
+            <span className="font-medium">Résultat avant impôts :</span>
+            <span className="text-xl font-bold text-foreground">
+              {formatNumber(data.result)} €
+            </span>
           </div>
 
           <Card className="bg-secondary/10 border-secondary/30">
