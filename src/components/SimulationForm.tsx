@@ -44,6 +44,7 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
           onValueChange={(value: "daily" | "annual") => 
             updateData({ billingType: value })
           }
+          className="flex flex-row space-x-6"
         >
           <div className="flex items-center space-x-2">
             <RadioGroupItem value="daily" id="daily" />
@@ -57,57 +58,76 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
       </div>
 
       {data.billingType === "daily" && (
-        <Card className="bg-primary/5 border-primary/20">
-          <CardContent className="pt-6 space-y-4">
-            <div>
-              <Label htmlFor="workDays">Nombre de jours travaillés</Label>
-              <Input
-                id="workDays"
-                type="number"
-                value={data.workDays || ""}
-                onChange={(e) => 
-                  updateData({ workDays: parseInt(e.target.value) || 0 })
-                }
-                placeholder="220"
-                className="mt-1"
-              />
-            </div>
-            <div>
-              <Label htmlFor="dailyRate">TJM (€ HT)</Label>
-              <Input
-                id="dailyRate"
-                type="number"
-                value={data.dailyRate || ""}
-                onChange={(e) => 
-                  updateData({ dailyRate: parseFloat(e.target.value) || 0 })
-                }
-                placeholder="500"
-                className="mt-1"
-              />
-            </div>
-          </CardContent>
-        </Card>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <Label htmlFor="dailyRate">🤑 TJM (€ HT)</Label>
+            <Input
+              id="dailyRate"
+              type="number"
+              value={data.dailyRate || ""}
+              onChange={(e) => 
+                updateData({ dailyRate: parseFloat(e.target.value) || 0 })
+              }
+              placeholder="500"
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label htmlFor="workDays">📆 Nombre de jours travaillés</Label>
+            <Input
+              id="workDays"
+              type="number"
+              value={data.workDays || ""}
+              onChange={(e) => 
+                updateData({ workDays: parseInt(e.target.value) || 0 })
+              }
+              placeholder="220"
+              className="mt-1"
+            />
+          </div>
+          <div>
+            <Label htmlFor="annualRevenue">💸 Chiffre d'affaires annuel HT (€)</Label>
+            <Input
+              id="annualRevenue"
+              type="text"
+              value={data.annualRevenue ? formatNumber(data.annualRevenue) : ""}
+              onChange={(e) => 
+                updateData({ annualRevenue: parseNumber(e.target.value) })
+              }
+              placeholder="100 000"
+              className="mt-1"
+              disabled={data.billingType === "daily"}
+            />
+          </div>
+        </div>
+      )}
+
+      {data.billingType === "annual" && (
+        <div>
+          <Label htmlFor="annualRevenue">💸 Chiffre d'affaires annuel HT (€)</Label>
+          <Input
+            id="annualRevenue"
+            type="text"
+            value={data.annualRevenue ? formatNumber(data.annualRevenue) : ""}
+            onChange={(e) => 
+              updateData({ annualRevenue: parseNumber(e.target.value) })
+            }
+            placeholder="100 000"
+            className="mt-1"
+          />
+        </div>
       )}
 
       <div>
-        <Label htmlFor="annualRevenue">
-          Chiffre d'affaires annuel HT (€)
-        </Label>
-        <Input
-          id="annualRevenue"
-          type="text"
-          value={data.annualRevenue ? formatNumber(data.annualRevenue) : ""}
-          onChange={(e) => 
-            updateData({ annualRevenue: parseNumber(e.target.value) })
-          }
-          placeholder="100 000"
-          className="mt-1"
-          disabled={data.billingType === "daily"}
-        />
-      </div>
-
-      <div>
-        <Label htmlFor="annualExpenses">Charges annuelles (€)</Label>
+        <div className="flex items-center space-x-2 mb-1">
+          <Label htmlFor="annualExpenses">Charges annuelles (€)</Label>
+          <div className="relative group">
+            <span className="text-blue-500 cursor-help">ℹ️</span>
+            <div className="absolute left-0 bottom-6 hidden group-hover:block bg-popover text-popover-foreground p-2 rounded shadow-lg text-xs w-48 z-10">
+              Ces charges ne comprennent pas les salaires et charges sociales qui sont calculés séparément.
+            </div>
+          </div>
+        </div>
         <Input
           id="annualExpenses"
           type="text"
@@ -125,10 +145,14 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
           <CardContent className="pt-6 space-y-4">
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <span className="font-medium">Répartition Salaire/Dividendes</span>
+                <span className="font-medium">Répartition Dividendes/Salaire</span>
                 <span className="text-sm text-muted-foreground">
-                  {data.salaryPercentage}% / {100 - data.salaryPercentage}%
+                  {100 - data.salaryPercentage}% / {data.salaryPercentage}%
                 </span>
+              </div>
+              <div className="flex justify-between text-xs text-muted-foreground mb-2">
+                <span>💸 Dividendes</span>
+                <span>💰 Salaire</span>
               </div>
               <Slider
                 value={[data.salaryPercentage]}
@@ -138,10 +162,6 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
                 step={5}
                 className="w-full"
               />
-              <div className="flex justify-between text-xs text-muted-foreground">
-                <span>100% Dividendes</span>
-                <span>100% Salaire</span>
-              </div>
             </div>
           </CardContent>
         </Card>

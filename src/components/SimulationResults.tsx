@@ -135,7 +135,6 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              {scenario.icon}
               <CardTitle className="text-lg">🎯 {scenario.name}</CardTitle>
             </div>
             <div className="text-right">
@@ -145,70 +144,82 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
               <div className="text-sm text-muted-foreground">
                 Rémunération nette totale
               </div>
+              <div className="text-xs text-muted-foreground mt-1">
+                🏢 {formatNumber(Math.round(scenario.totalPackage / 0.7))} €<br />
+                Mon salaire brut si j'étais salarié
+              </div>
             </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-3">
+          <div className="space-y-6">
+            <div className="space-y-4">
               <h4 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">
                 📊 Détail des calculs
               </h4>
               
-              {scenario.corporateTax > 0 && (
-                <div className="flex justify-between">
-                  <span>Impôt sur les sociétés</span>
-                  <span className="font-medium">- {formatNumber(scenario.corporateTax)} €</span>
-                </div>
-              )}
-              
-              {scenario.employerCharges > 0 && (
-                <div className="flex justify-between">
-                  <span>Charges patronales</span>
-                  <span className="font-medium">- {formatNumber(scenario.employerCharges)} €</span>
-                </div>
-              )}
-              
               {scenario.grossSalary > 0 && (
-                <>
-                  <div className="flex justify-between">
-                    <span>Salaire brut</span>
-                    <span className="font-medium">{formatNumber(scenario.grossSalary)} €</span>
+                <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-300">
+                  <h5 className="font-medium text-blue-800 mb-3">💰 Section Salaire</h5>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span>Base salaire ({data.salaryPercentage}% du résultat)</span>
+                      <span className="font-medium">{formatNumber(data.result * (data.salaryPercentage / 100))} €</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Charges patronales</span>
+                      <span className="font-medium">- {formatNumber(scenario.employerCharges)} €</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Salaire brut</span>
+                      <span className="font-medium">{formatNumber(scenario.grossSalary)} €</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Salaire net</span>
+                      <span className="font-medium">{formatNumber(scenario.netSalary)} €</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Impôt sur le revenu</span>
+                      <span className="font-medium">- {formatNumber(scenario.incomeTax)} €</span>
+                    </div>
+                    <div className="flex justify-between border-t border-blue-200 pt-2 font-bold">
+                      <span>Salaire net après impôt</span>
+                      <span>{formatNumber(scenario.netSalaryAfterTax)} €</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Salaire net</span>
-                    <span className="font-medium">{formatNumber(scenario.netSalary)} €</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Impôt sur le revenu</span>
-                    <span className="font-medium">- {formatNumber(scenario.incomeTax)} €</span>
-                  </div>
-                  <div className="flex justify-between border-t pt-2">
-                    <span className="font-medium">Salaire net après impôt</span>
-                    <span className="font-bold">{formatNumber(scenario.netSalaryAfterTax)} €</span>
-                  </div>
-                </>
+                </div>
               )}
               
               {scenario.dividends > 0 && (
-                <>
-                  <div className="flex justify-between">
-                    <span>Dividendes bruts</span>
-                    <span className="font-medium">{formatNumber(scenario.dividends)} €</span>
+                <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300">
+                  <h5 className="font-medium text-green-800 mb-3">💸 Section Dividendes</h5>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span>Base dividendes ({100 - data.salaryPercentage}% du résultat)</span>
+                      <span className="font-medium">{formatNumber(data.result * ((100 - data.salaryPercentage) / 100))} €</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Impôt sur les sociétés</span>
+                      <span className="font-medium">- {formatNumber(scenario.corporateTax)} €</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Dividendes bruts</span>
+                      <span className="font-medium">{formatNumber(scenario.dividends)} €</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Flat tax (30%)</span>
+                      <span className="font-medium">- {formatNumber(scenario.dividendTax)} €</span>
+                    </div>
+                    <div className="flex justify-between border-t border-green-200 pt-2 font-bold">
+                      <span>Dividendes nets</span>
+                      <span>{formatNumber(scenario.netDividends)} €</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Flat tax (30%)</span>
-                    <span className="font-medium">- {formatNumber(scenario.dividendTax)} €</span>
-                  </div>
-                  <div className="flex justify-between border-t pt-2">
-                    <span className="font-medium">Dividendes nets</span>
-                    <span className="font-bold">{formatNumber(scenario.netDividends)} €</span>
-                  </div>
-                </>
+                </div>
               )}
             </div>
 
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <h4 className="font-semibold text-sm uppercase tracking-wide text-success mb-2">
                   ✅ Avantages
@@ -241,21 +252,6 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
         </CardContent>
       </Card>
 
-      <Card className="bg-primary/5 border-primary/20">
-        <CardHeader>
-          <CardTitle className="text-primary">💡 Recommandation</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm leading-relaxed">
-            {data.salaryPercentage === 0 && 
-              "🎯 Pour votre situation, le versement en dividendes est optimal. Attention cependant à l'absence de protection sociale."}
-            {data.salaryPercentage > 0 && data.salaryPercentage < 100 && 
-              "⚖️ L'approche mixte offre le meilleur équilibre entre optimisation fiscale et protection sociale. C'est généralement la solution recommandée."}
-            {data.salaryPercentage === 100 && 
-              "🛡️ Bien que plus coûteux en charges, le salaire offre une protection sociale complète. Idéal si vous privilégiez la sécurité."}
-          </p>
-        </CardContent>
-      </Card>
     </div>
   );
 };

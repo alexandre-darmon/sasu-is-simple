@@ -42,17 +42,17 @@ const Index = () => {
             </p>
           </div>
 
-          <Alert className="mb-8 border-warning bg-warning/5">
-            <AlertTriangle className="h-4 w-4 text-warning" />
-            <AlertDescription className="text-warning-foreground">
+          <Alert className="mb-8 border-warning/30 bg-warning/5">
+            <AlertTriangle className="h-4 w-4 text-yellow-600" />
+            <AlertDescription className="text-yellow-600 text-sm">
               Ces calculs sont indicatifs et ne remplacent pas les conseils d'un expert-comptable.
             </AlertDescription>
           </Alert>
 
           <Tabs defaultValue="simulation" className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-8">
-              <TabsTrigger value="simulation">Simulation</TabsTrigger>
-              <TabsTrigger value="about">À propos</TabsTrigger>
+              <TabsTrigger value="simulation">📊 Simulation</TabsTrigger>
+              <TabsTrigger value="about">ℹ️ À propos</TabsTrigger>
             </TabsList>
 
             <TabsContent value="simulation" className="space-y-8">
