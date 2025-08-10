@@ -58,32 +58,34 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
       </div>
 
       {data.billingType === "daily" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div>
-            <Label htmlFor="dailyRate">🤑 TJM (€ HT)</Label>
-            <Input
-              id="dailyRate"
-              type="number"
-              value={data.dailyRate || ""}
-              onChange={(e) => 
-                updateData({ dailyRate: parseFloat(e.target.value) || 0 })
-              }
-              placeholder="500"
-              className="mt-1"
-            />
-          </div>
-          <div>
-            <Label htmlFor="workDays">📆 Nombre de jours travaillés</Label>
-            <Input
-              id="workDays"
-              type="number"
-              value={data.workDays || ""}
-              onChange={(e) => 
-                updateData({ workDays: parseInt(e.target.value) || 0 })
-              }
-              placeholder="220"
-              className="mt-1"
-            />
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <Label htmlFor="dailyRate">🤑 TJM (€ HT)</Label>
+              <Input
+                id="dailyRate"
+                type="number"
+                value={data.dailyRate || ""}
+                onChange={(e) => 
+                  updateData({ dailyRate: parseFloat(e.target.value) || 0 })
+                }
+                placeholder="500"
+                className="mt-1"
+              />
+            </div>
+            <div>
+              <Label htmlFor="workDays">📆 Nombre de jours travaillés</Label>
+              <Input
+                id="workDays"
+                type="number"
+                value={data.workDays || ""}
+                onChange={(e) => 
+                  updateData({ workDays: parseInt(e.target.value) || 0 })
+                }
+                placeholder="220"
+                className="mt-1"
+              />
+            </div>
           </div>
           <div>
             <Label htmlFor="annualRevenue">💰 Chiffre d'affaires annuel HT (€)</Label>

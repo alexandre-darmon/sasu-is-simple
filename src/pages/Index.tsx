@@ -48,7 +48,7 @@ const Index = () => {
                 <div className="lg:col-span-1">
                   <Card>
                     <CardHeader>
-                      <CardTitle>Votre simulation</CardTitle>
+                      <CardTitle>Vos informations</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <SimulationForm
