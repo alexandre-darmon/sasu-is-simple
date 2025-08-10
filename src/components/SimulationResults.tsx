@@ -165,7 +165,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                     <div className="space-y-2 text-sm flex flex-col justify-between h-full">
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span>Base salaire ({data.salaryPercentage}% du résultat)</span>
+                          <span>Base salaire ({data.salaryPercentage}%)</span>
                           <span className="font-medium">{formatNumber(data.result * (data.salaryPercentage / 100))} €</span>
                         </div>
                         <div className="flex justify-between">
@@ -199,7 +199,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                     <div className="space-y-2 text-sm flex flex-col justify-between h-full">
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span>Base dividendes ({100 - data.salaryPercentage}% du résultat)</span>
+                          <span>Base dividendes ({100 - data.salaryPercentage}%)</span>
                           <span className="font-medium">{formatNumber(data.result * ((100 - data.salaryPercentage) / 100))} €</span>
                         </div>
                         <div className="flex justify-between">
@@ -227,7 +227,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
               {/* Section Avantages et Inconvénients */}
               <div className="mt-6">
                 <h4 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground mb-4">
-                  Avantages et inconvénients de ton mix
+                  Avantages et inconvénients
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300">

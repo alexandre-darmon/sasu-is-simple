@@ -32,7 +32,6 @@ const Index = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center mb-4">
-              <Calculator className="h-8 w-8 text-primary mr-3" />
               <h1 className="text-3xl font-bold text-foreground">
                 SASU IS Simple
               </h1>
