@@ -158,9 +158,9 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                 Détail des calculs
               </h4>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {scenario.grossSalary > 0 && (
-                  <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-300 flex flex-col">
+                  <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-300 h-fit">
                     <h5 className="font-medium text-blue-800 mb-3">🏢 Salaire</h5>
                     <div className="space-y-2 text-sm flex flex-col justify-between h-full">
                       <div className="space-y-2">
@@ -194,8 +194,8 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                 )}
                 
                 {scenario.dividends > 0 && (
-                  <div className="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-300 flex flex-col min-h-full">
-                    <h5 className="font-medium text-purple-800 mb-3">💸 Dividendes</h5>
+                  <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300 h-fit">
+                    <h5 className="font-medium text-green-800 mb-3">💸 Dividendes</h5>
                     <div className="space-y-2 text-sm flex flex-col justify-between h-full">
                       <div className="space-y-2">
                         <div className="flex justify-between">
@@ -215,7 +215,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                           <span className="font-medium">{formatNumber(scenario.dividendTax)} €</span>
                         </div>
                       </div>
-                      <div className="flex justify-between border-t border-purple-200 pt-2 font-bold mt-auto">
+                      <div className="flex justify-between border-t border-green-200 pt-2 font-bold mt-auto">
                         <span>Dividendes nets</span>
                         <span>{formatNumber(scenario.netDividends)} €</span>
                       </div>
@@ -227,7 +227,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
               {/* Section Avantages et Inconvénients */}
               <div className="mt-6">
                 <h4 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground mb-4">
-                  Avantages et inconvénients de ton mix
+                  Avantages et inconvénients du mix salaire dividendes
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300">
