@@ -37,7 +37,7 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
     <div className="space-y-6">
       <div>
         <Label className="text-base font-medium mb-4 block">
-          Mode de facturation
+          ⚙️ Mode de facturation
         </Label>
         <RadioGroup
           value={data.billingType}
@@ -86,7 +86,7 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
             />
           </div>
           <div>
-            <Label htmlFor="annualRevenue">💸 Chiffre d'affaires annuel HT (€)</Label>
+            <Label htmlFor="annualRevenue">💰 Chiffre d'affaires annuel HT (€)</Label>
             <Input
               id="annualRevenue"
               type="text"
@@ -104,7 +104,7 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
 
       {data.billingType === "annual" && (
         <div>
-          <Label htmlFor="annualRevenue">💸 Chiffre d'affaires annuel HT (€)</Label>
+          <Label htmlFor="annualRevenue">💰 Chiffre d'affaires annuel HT (€)</Label>
           <Input
             id="annualRevenue"
             type="text"
@@ -120,7 +120,7 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
 
       <div>
         <div className="flex items-center space-x-2 mb-1">
-          <Label htmlFor="annualExpenses">Charges annuelles (€)</Label>
+          <Label htmlFor="annualExpenses">🧾 Charges annuelles (€)</Label>
           <div className="relative group">
             <span className="text-blue-500 cursor-help">ℹ️</span>
             <div className="absolute left-0 bottom-6 hidden group-hover:block bg-popover text-popover-foreground p-2 rounded shadow-lg text-xs w-48 z-10">
@@ -142,16 +142,14 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
 
       {data.result > 0 && (
         <>
-          <Card className="bg-accent/10 border-accent/30">
-            <CardContent className="pt-6">
-              <div className="flex justify-between items-center">
-                <span className="font-medium">Résultat avant impôts :</span>
-                <span className="text-xl font-bold text-accent">
-                  {formatNumber(data.result)} €
-                </span>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="border rounded-lg p-4">
+            <div className="flex justify-between items-center">
+              <span className="font-medium">Résultat avant impôts :</span>
+              <span className="text-xl font-bold text-accent">
+                {formatNumber(data.result)} €
+              </span>
+            </div>
+          </div>
 
           <Card className="bg-secondary/10 border-secondary/30">
             <CardContent className="pt-6 space-y-4">
@@ -163,8 +161,8 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
                   </span>
                 </div>
                 <div className="flex justify-between text-xs text-muted-foreground mb-2">
+                  <span>🏢 Salaire</span>
                   <span>💸 Dividendes</span>
-                  <span>💰 Salaire</span>
                 </div>
                 <Slider
                   value={[data.salaryPercentage]}

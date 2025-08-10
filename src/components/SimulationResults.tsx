@@ -139,13 +139,13 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
             </div>
             <div className="text-right">
               <div className="text-2xl font-bold text-foreground">
-                💰 {formatNumber(scenario.totalPackage)} €
+                🤑 {formatNumber(scenario.totalPackage)} €
               </div>
               <div className="text-sm text-muted-foreground">
                 Rémunération nette totale
               </div>
               <div className="text-xs text-muted-foreground mt-1">
-                🏢 {formatNumber(Math.round(scenario.totalPackage / 0.7))} €<br />
+                🏢 <span className="font-bold">{formatNumber(Math.round(scenario.totalPackage / 0.7))} €</span><br />
                 Mon salaire brut si j'étais salarié
               </div>
             </div>
@@ -161,7 +161,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {scenario.grossSalary > 0 && (
                   <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-300">
-                    <h5 className="font-medium text-blue-800 mb-3">💰 Section Salaire</h5>
+                    <h5 className="font-medium text-blue-800 mb-3">🏢 Salaire</h5>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
                         <span>Base salaire ({data.salaryPercentage}% du résultat)</span>
@@ -193,7 +193,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                 
                 {scenario.dividends > 0 && (
                   <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300">
-                    <h5 className="font-medium text-green-800 mb-3">💸 Section Dividendes</h5>
+                    <h5 className="font-medium text-green-800 mb-3">💸 Dividendes</h5>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
                         <span>Base dividendes ({100 - data.salaryPercentage}% du résultat)</span>
