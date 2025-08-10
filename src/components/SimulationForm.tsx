@@ -58,7 +58,7 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
       </div>
 
       {data.billingType === "daily" && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
             <Label htmlFor="dailyRate">🤑 TJM (€ HT)</Label>
             <Input

@@ -48,10 +48,7 @@ const Index = () => {
                 <div className="lg:col-span-1">
                   <Card>
                     <CardHeader>
-                      <CardTitle>Paramètres de simulation</CardTitle>
-                      <CardDescription>
-                        Renseignez vos données pour calculer votre rémunération optimale
-                      </CardDescription>
+                      <CardTitle>Votre simulation</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <SimulationForm
