@@ -37,7 +37,7 @@ const Index = () => {
               </h1>
             </div>
             <p className="text-muted-foreground text-lg">
-              Votre mix parfait salaire-dividendes en quelques clics.
+              Votre mix salaire-dividendes parfait en quelques clics.
             </p>
           </div>
 
