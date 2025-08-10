@@ -141,42 +141,44 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
       </div>
 
       {data.result > 0 && (
-        <Card className="bg-secondary/10 border-secondary/30">
-          <CardContent className="pt-6 space-y-4">
-            <div className="space-y-3">
+        <>
+          <Card className="bg-accent/10 border-accent/30">
+            <CardContent className="pt-6">
               <div className="flex justify-between items-center">
-                <span className="font-medium">Répartition Dividendes/Salaire</span>
-                <span className="text-sm text-muted-foreground">
-                  {100 - data.salaryPercentage}% / {data.salaryPercentage}%
+                <span className="font-medium">Résultat avant impôts :</span>
+                <span className="text-xl font-bold text-accent">
+                  {formatNumber(data.result)} €
                 </span>
               </div>
-              <div className="flex justify-between text-xs text-muted-foreground mb-2">
-                <span>💸 Dividendes</span>
-                <span>💰 Salaire</span>
-              </div>
-              <Slider
-                value={[data.salaryPercentage]}
-                onValueChange={(value) => updateData({ salaryPercentage: value[0] })}
-                max={100}
-                min={0}
-                step={5}
-                className="w-full"
-              />
-            </div>
-          </CardContent>
-        </Card>
-      )}
+            </CardContent>
+          </Card>
 
-      <Card className="bg-accent/10 border-accent/30">
-        <CardContent className="pt-6">
-          <div className="flex justify-between items-center">
-            <span className="font-medium">Résultat avant impôts :</span>
-            <span className="text-xl font-bold text-accent">
-              {formatNumber(data.result)} €
-            </span>
-          </div>
-        </CardContent>
-      </Card>
+          <Card className="bg-secondary/10 border-secondary/30">
+            <CardContent className="pt-6 space-y-4">
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="font-medium">Répartition Dividendes/Salaire</span>
+                  <span className="text-sm text-muted-foreground">
+                    {100 - data.salaryPercentage}% / {data.salaryPercentage}%
+                  </span>
+                </div>
+                <div className="flex justify-between text-xs text-muted-foreground mb-2">
+                  <span>💸 Dividendes</span>
+                  <span>💰 Salaire</span>
+                </div>
+                <Slider
+                  value={[data.salaryPercentage]}
+                  onValueChange={(value) => updateData({ salaryPercentage: value[0] })}
+                  max={100}
+                  min={0}
+                  step={5}
+                  className="w-full"
+                />
+              </div>
+            </CardContent>
+          </Card>
+        </>
+      )}
     </div>
   );
 };

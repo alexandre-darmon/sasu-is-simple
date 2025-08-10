@@ -131,38 +131,6 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
 
   return (
     <div className="space-y-6">
-      {/* Résultat avant impôts */}
-      <Card className="bg-primary/5 border-primary/20">
-        <CardContent className="pt-6">
-          <div className="text-center">
-            <div className="text-lg text-muted-foreground mb-1">Résultat avant impôts</div>
-            <div className="text-3xl font-bold text-primary">{formatNumber(data.result)} €</div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Slider Section */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-center">Répartition Dividendes/Salaire</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between text-sm font-medium">
-              <span className="flex items-center">
-                💰 Salaire: {data.salaryPercentage}%
-              </span>
-              <span className="flex items-center">
-                💸 Dividendes: {100 - data.salaryPercentage}%
-              </span>
-            </div>
-            <div className="text-center text-xs text-muted-foreground">
-              Ajustez la répartition avec le curseur
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
       <Card className="border-l-4 border-l-primary">
         <CardHeader>
           <div className="flex items-center justify-between">
