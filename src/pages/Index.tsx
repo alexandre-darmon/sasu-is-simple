@@ -83,6 +83,9 @@ const Index = () => {
                 <p className="text-xs text-muted-foreground text-center opacity-60">
                   Ces calculs sont indicatifs et ne remplacent pas les conseils d'un expert-comptable.
                 </p>
+                <p className="text-xs text-muted-foreground text-center">
+                  Fait avec 🧡 par <a href="https://www.linkedin.com/in/alexdarmon" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Alex</a>
+                </p>
               </div>
             </div>
           </Tabs>

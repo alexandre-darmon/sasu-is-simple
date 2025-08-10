@@ -160,30 +160,32 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {scenario.grossSalary > 0 && (
-                  <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-300">
+                  <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-300 h-fit">
                     <h5 className="font-medium text-blue-800 mb-3">🏢 Salaire</h5>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span>Base salaire ({data.salaryPercentage}% du résultat)</span>
-                        <span className="font-medium">{formatNumber(data.result * (data.salaryPercentage / 100))} €</span>
+                    <div className="space-y-2 text-sm flex flex-col justify-between h-full">
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span>Base salaire ({data.salaryPercentage}% du résultat)</span>
+                          <span className="font-medium">{formatNumber(data.result * (data.salaryPercentage / 100))} €</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Charges patronales</span>
+                          <span className="font-medium">{formatNumber(scenario.employerCharges)} €</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Salaire brut ({formatNumber(Math.round(scenario.grossSalary / 12))}€/mois)</span>
+                          <span className="font-medium">{formatNumber(scenario.grossSalary)} €</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Salaire net ({formatNumber(Math.round(scenario.netSalary / 12))}€/mois)</span>
+                          <span className="font-medium">{formatNumber(scenario.netSalary)} €</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Impôt sur le revenu</span>
+                          <span className="font-medium">{formatNumber(scenario.incomeTax)} €</span>
+                        </div>
                       </div>
-                      <div className="flex justify-between">
-                        <span>Charges patronales</span>
-                        <span className="font-medium">{formatNumber(scenario.employerCharges)} €</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Salaire brut ({formatNumber(Math.round(scenario.grossSalary / 12))}€/mois)</span>
-                        <span className="font-medium">{formatNumber(scenario.grossSalary)} €</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Salaire net ({formatNumber(Math.round(scenario.netSalary / 12))}€/mois)</span>
-                        <span className="font-medium">{formatNumber(scenario.netSalary)} €</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Impôt sur le revenu</span>
-                        <span className="font-medium">{formatNumber(scenario.incomeTax)} €</span>
-                      </div>
-                      <div className="flex justify-between border-t border-blue-200 pt-2 font-bold">
+                      <div className="flex justify-between border-t border-blue-200 pt-2 font-bold mt-auto">
                         <span>Salaire net après impôt ({formatNumber(Math.round(scenario.netSalaryAfterTax / 12))}€/mois)</span>
                         <span>{formatNumber(scenario.netSalaryAfterTax)} €</span>
                       </div>
@@ -192,32 +194,63 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                 )}
                 
                 {scenario.dividends > 0 && (
-                  <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300">
+                  <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300 h-fit">
                     <h5 className="font-medium text-green-800 mb-3">💸 Dividendes</h5>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span>Base dividendes ({100 - data.salaryPercentage}% du résultat)</span>
-                        <span className="font-medium">{formatNumber(data.result * ((100 - data.salaryPercentage) / 100))} €</span>
+                    <div className="space-y-2 text-sm flex flex-col justify-between h-full">
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span>Base dividendes ({100 - data.salaryPercentage}% du résultat)</span>
+                          <span className="font-medium">{formatNumber(data.result * ((100 - data.salaryPercentage) / 100))} €</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Impôt sur les sociétés</span>
+                          <span className="font-medium">{formatNumber(scenario.corporateTax)} €</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Dividendes bruts</span>
+                          <span className="font-medium">{formatNumber(scenario.dividends)} €</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Flat tax (30%)</span>
+                          <span className="font-medium">{formatNumber(scenario.dividendTax)} €</span>
+                        </div>
                       </div>
-                      <div className="flex justify-between">
-                        <span>Impôt sur les sociétés</span>
-                        <span className="font-medium">{formatNumber(scenario.corporateTax)} €</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Dividendes bruts</span>
-                        <span className="font-medium">{formatNumber(scenario.dividends)} €</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Flat tax (30%)</span>
-                        <span className="font-medium">{formatNumber(scenario.dividendTax)} €</span>
-                      </div>
-                      <div className="flex justify-between border-t border-green-200 pt-2 font-bold">
+                      <div className="flex justify-between border-t border-green-200 pt-2 font-bold mt-auto">
                         <span>Dividendes nets</span>
                         <span>{formatNumber(scenario.netDividends)} €</span>
                       </div>
                     </div>
                   </div>
                 )}
+              </div>
+
+              {/* Section Avantages et Inconvénients */}
+              <div className="mt-6">
+                <h4 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground mb-4">
+                  Avantages et inconvénients du mix salaire dividendes
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300">
+                    <h5 className="font-medium text-green-800 mb-3">✅ Avantages</h5>
+                    <ul className="space-y-1 text-sm">
+                      {scenario.advantages.map((advantage, index) => (
+                        <li key={index} className="flex items-start">
+                          <span>{advantage}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-300">
+                    <h5 className="font-medium text-red-800 mb-3">⚠️ Inconvénients</h5>
+                    <ul className="space-y-1 text-sm">
+                      {scenario.disadvantages.map((disadvantage, index) => (
+                        <li key={index} className="flex items-start">
+                          <span>{disadvantage}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
