@@ -34,27 +34,15 @@ const Index = () => {
             <div className="flex items-center justify-center mb-4">
               <Calculator className="h-8 w-8 text-primary mr-3" />
               <h1 className="text-3xl font-bold text-foreground">
-                Simulateur Rémunération SASU
+                SASU IS Simple
               </h1>
             </div>
             <p className="text-muted-foreground text-lg">
-              Optimisez votre rémunération avec notre simulateur intelligent
+              Votre mix parfait salaire-dividendes en quelques clics.
             </p>
           </div>
 
-          <Alert className="mb-8 border-warning/30 bg-warning/5">
-            <AlertTriangle className="h-4 w-4 text-yellow-600" />
-            <AlertDescription className="text-yellow-600 text-sm">
-              Ces calculs sont indicatifs et ne remplacent pas les conseils d'un expert-comptable.
-            </AlertDescription>
-          </Alert>
-
           <Tabs defaultValue="simulation" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-8">
-              <TabsTrigger value="simulation">📊 Simulation</TabsTrigger>
-              <TabsTrigger value="about">ℹ️ À propos</TabsTrigger>
-            </TabsList>
-
             <TabsContent value="simulation" className="space-y-8">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-1">
@@ -83,6 +71,20 @@ const Index = () => {
             <TabsContent value="about">
               <AboutPage />
             </TabsContent>
+
+            {/* Footer */}
+            <div className="mt-16 pt-8 border-t border-border">
+              <div className="flex flex-col items-center space-y-4">
+                <TabsList className="grid w-full max-w-md grid-cols-2">
+                  <TabsTrigger value="simulation">📊 Simulation</TabsTrigger>
+                  <TabsTrigger value="about">ℹ️ À propos</TabsTrigger>
+                </TabsList>
+                
+                <p className="text-xs text-muted-foreground text-center opacity-60">
+                  Ces calculs sont indicatifs et ne remplacent pas les conseils d'un expert-comptable.
+                </p>
+              </div>
+            </div>
           </Tabs>
         </div>
       </div>
