@@ -14,6 +14,7 @@ export interface SimulationData {
   annualRevenue: number;
   annualExpenses: number;
   result: number;
+  salaryPercentage: number;
 }
 
 const Index = () => {
@@ -22,6 +23,7 @@ const Index = () => {
     annualRevenue: 0,
     annualExpenses: 0,
     result: 0,
+    salaryPercentage: 30,
   });
 
   return (

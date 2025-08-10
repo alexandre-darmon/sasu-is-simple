@@ -2,6 +2,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
+import { Slider } from "@/components/ui/slider";
 import { SimulationData } from "@/pages/Index";
 
 interface SimulationFormProps {
@@ -118,6 +119,33 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
           className="mt-1"
         />
       </div>
+
+      {data.result > 0 && (
+        <Card className="bg-secondary/10 border-secondary/30">
+          <CardContent className="pt-6 space-y-4">
+            <div className="space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="font-medium">Répartition Salaire/Dividendes</span>
+                <span className="text-sm text-muted-foreground">
+                  {data.salaryPercentage}% / {100 - data.salaryPercentage}%
+                </span>
+              </div>
+              <Slider
+                value={[data.salaryPercentage]}
+                onValueChange={(value) => updateData({ salaryPercentage: value[0] })}
+                max={100}
+                min={0}
+                step={5}
+                className="w-full"
+              />
+              <div className="flex justify-between text-xs text-muted-foreground">
+                <span>100% Dividendes</span>
+                <span>100% Salaire</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Card className="bg-accent/10 border-accent/30">
         <CardContent className="pt-6">

@@ -32,7 +32,7 @@ const formatNumber = (value: number): string => {
   }).format(value);
 };
 
-const calculateScenarios = (result: number): ScenarioResult[] => {
+const calculateScenarios = (result: number, salaryPercentage: number): ScenarioResult[] => {
   if (result <= 0) return [];
 
   // Constantes fiscales 2024
@@ -78,9 +78,9 @@ const calculateScenarios = (result: number): ScenarioResult[] => {
     ]
   });
 
-  // Scénario 2: 30% salaire, 70% dividendes
-  const salaryPortion = result * 0.3;
-  const dividendPortion = result * 0.7;
+  // Scénario 2: Mixte (selon le pourcentage choisi)
+  const salaryPortion = result * (salaryPercentage / 100);
+  const dividendPortion = result * ((100 - salaryPercentage) / 100);
   
   const employerCharges2 = salaryPortion * employerChargesRate;
   const grossSalary2 = salaryPortion - employerCharges2;
@@ -96,7 +96,7 @@ const calculateScenarios = (result: number): ScenarioResult[] => {
   const netDividends2 = netDividendPortion - dividendTax2;
 
   scenarios.push({
-    name: "30% Salaire + 70% Dividendes",
+    name: `${salaryPercentage}% Salaire + ${100 - salaryPercentage}% Dividendes`,
     icon: <TrendingUp className="h-5 w-5" />,
     color: "primary",
     corporateTax: corporateTax2,
@@ -158,7 +158,7 @@ const calculateScenarios = (result: number): ScenarioResult[] => {
 };
 
 const SimulationResults = ({ data }: SimulationResultsProps) => {
-  const scenarios = calculateScenarios(data.result);
+  const scenarios = calculateScenarios(data.result, data.salaryPercentage);
 
   if (scenarios.length === 0) {
     return (
@@ -210,14 +210,14 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                   {scenario.corporateTax > 0 && (
                     <div className="flex justify-between">
                       <span>Impôt sur les sociétés</span>
-                      <span className="font-medium">{formatNumber(scenario.corporateTax)} €</span>
+                      <span className="font-medium text-destructive">- {formatNumber(scenario.corporateTax)} €</span>
                     </div>
                   )}
                   
                   {scenario.employerCharges > 0 && (
                     <div className="flex justify-between">
                       <span>Charges patronales</span>
-                      <span className="font-medium">{formatNumber(scenario.employerCharges)} €</span>
+                      <span className="font-medium text-destructive">- {formatNumber(scenario.employerCharges)} €</span>
                     </div>
                   )}
                   
@@ -233,7 +233,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                       </div>
                       <div className="flex justify-between">
                         <span>Impôt sur le revenu</span>
-                        <span className="font-medium">{formatNumber(scenario.incomeTax)} €</span>
+                        <span className="font-medium text-destructive">- {formatNumber(scenario.incomeTax)} €</span>
                       </div>
                       <div className="flex justify-between border-t pt-2">
                         <span className="font-medium">Salaire net après impôt</span>
@@ -250,7 +250,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                       </div>
                       <div className="flex justify-between">
                         <span>Flat tax (30%)</span>
-                        <span className="font-medium">{formatNumber(scenario.dividendTax)} €</span>
+                        <span className="font-medium text-destructive">- {formatNumber(scenario.dividendTax)} €</span>
                       </div>
                       <div className="flex justify-between border-t pt-2">
                         <span className="font-medium">Dividendes nets</span>
@@ -303,7 +303,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
           <p className="text-sm leading-relaxed">
             {bestScenario.name === "100% Dividendes" && 
               "Pour votre situation, le versement en dividendes est optimal. Attention cependant à l'absence de protection sociale."}
-            {bestScenario.name === "30% Salaire + 70% Dividendes" && 
+            {bestScenario.name.includes("% Salaire +") && 
               "L'approche mixte offre le meilleur équilibre entre optimisation fiscale et protection sociale. C'est généralement la solution recommandée."}
             {bestScenario.name === "100% Salaire" && 
               "Bien que plus coûteux en charges, le salaire offre une protection sociale complète. Idéal si vous privilégiez la sécurité."}
