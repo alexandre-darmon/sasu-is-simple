@@ -159,8 +159,8 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
                   </span>
                 </div>
                 <div className="flex justify-between text-xs text-muted-foreground mb-2">
-                  <span>🏢 Salaire</span>
                   <span>💸 Dividendes</span>
+                  <span>🏢 Salaire</span>
                 </div>
                 <Slider
                   value={[data.salaryPercentage]}
