@@ -74,7 +74,7 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
               />
             </div>
             <div>
-              <Label htmlFor="workDays">📆 Nombre de jours travaillés</Label>
+              <Label htmlFor="workDays">📆 Nombre de jours</Label>
               <Input
                 id="workDays"
                 type="number"
