@@ -1,7 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 import { SimulationData } from "@/pages/Index";
-import { TrendingUp, DollarSign, Percent } from "lucide-react";
+import { TrendingUp, DollarSign, Percent, Share2 } from "lucide-react";
 
 interface SimulationResultsProps {
   data: SimulationData;
@@ -215,6 +217,34 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
 };
 
 const SimulationResults = ({ data }: SimulationResultsProps) => {
+  const { toast } = useToast();
+
+  const handleShare = async () => {
+    const params = new URLSearchParams();
+    params.set('billingType', data.billingType);
+    if (data.workDays) params.set('workDays', data.workDays.toString());
+    if (data.dailyRate) params.set('dailyRate', data.dailyRate.toString());
+    params.set('annualRevenue', data.annualRevenue.toString());
+    params.set('annualExpenses', data.annualExpenses.toString());
+    params.set('salaryPercentage', data.salaryPercentage.toString());
+    
+    const shareUrl = `${window.location.origin}?${params.toString()}`;
+    
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast({
+        title: "Lien copié !",
+        description: "Le lien de partage a été copié dans le presse-papier.",
+      });
+    } catch (err) {
+      toast({
+        title: "Erreur",
+        description: "Impossible de copier le lien. Veuillez réessayer.",
+        variant: "destructive",
+      });
+    }
+  };
+
   if (data.result <= 0) {
     return (
       <Card>
@@ -252,9 +282,20 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
         <CardContent className="space-y-6">
           <div className="space-y-6">
             <div className="space-y-4">
-              <h4 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">
-                Détail des calculs
-              </h4>
+              <div className="flex justify-between items-center">
+                <h4 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">
+                  Détail des calculs
+                </h4>
+                <Button 
+                  onClick={handleShare} 
+                  variant="outline" 
+                  size="sm"
+                  className="flex items-center gap-2"
+                >
+                  <Share2 className="h-4 w-4" />
+                  Partager
+                </Button>
+              </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch min-h-[300px]">
                 {scenario.grossSalary > 0 && (
