@@ -35,7 +35,7 @@ const formatNumber = (value: number): string => {
 const calculateScenario = (result: number, salaryPercentage: number): ScenarioResult => {
   // Constantes fiscales 2024
   const corporateTaxRate = 0.15; // 15% jusqu'à 42 500€, puis 25%
-  const employerChargesRate = 0.45; // Approximation charges patronales
+  const employerChargesRate = 0.42; // Approximation charges patronales
   const employeeChargesRate = 0.22; // Approximation charges salariales
   const flatTaxRate = 0.30; // PFU sur dividendes
   const marginalTaxRate = 0.30; // Approximation TMI pour salaire
@@ -44,8 +44,8 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
   const salaryPortion = result * (salaryPercentage / 100);
   const dividendPortion = result * ((100 - salaryPercentage) / 100);
   
-  const employerCharges = salaryPortion * employerChargesRate;
-  const grossSalary = salaryPortion - employerCharges;
+  const grossSalary = salaryPortion / (1 + employerChargesRate);
+  const employerCharges = salaryPortion - grossSalary;
   const netSalary = grossSalary * (1 - employeeChargesRate);
   const incomeTax = netSalary * marginalTaxRate;
   const netSalaryAfterTax = netSalary - incomeTax;

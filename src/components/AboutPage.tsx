@@ -92,7 +92,7 @@ const AboutPage = () => {
                 </div>
                 <div className="flex justify-between">
                   <span>Charges patronales :</span>
-                  <Badge variant="outline">~45%</Badge>
+                  <Badge variant="outline">~42%</Badge>
                 </div>
                 <div className="flex justify-between">
                   <span>Charges salariales :</span>
