@@ -179,7 +179,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                 Rémunération nette totale
               </div>
               <div className="text-xs text-muted-foreground mt-1">
-                🏢 <span className="font-bold">{formatNumber(Math.round(scenario.totalPackage / 0.7))} €</span><br />
+                🏢 <span className="font-bold">{formatNumber(Math.round(data.result / (1 + 0.42)))} €</span><br />
                 Mon salaire brut si j'étais salarié
               </div>
             </div>
