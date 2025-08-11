@@ -34,6 +34,70 @@ const formatNumber = (value: number): string => {
   }).format(value);
 };
 
+// Fonction pour calculer l'IR progressif
+const calculateProgressiveIncomeTax = (taxableIncome: number): number => {
+  if (taxableIncome <= 11294) return 0;
+  
+  let tax = 0;
+  const brackets = [
+    { min: 0, max: 11294, rate: 0 },
+    { min: 11294, max: 28797, rate: 0.11 },
+    { min: 28797, max: 82341, rate: 0.30 },
+    { min: 82341, max: 177106, rate: 0.41 },
+    { min: 177106, max: Infinity, rate: 0.45 }
+  ];
+
+  for (const bracket of brackets) {
+    if (taxableIncome > bracket.min) {
+      const taxableAmount = Math.min(taxableIncome, bracket.max) - bracket.min;
+      tax += taxableAmount * bracket.rate;
+    }
+  }
+  
+  return tax;
+};
+
+// Fonction pour calculer le salaire brut équivalent à partir de la rémunération nette totale
+const calculateEquivalentGrossSalary = (totalNetRemuneration: number): number => {
+  const abatementRate = 0.10;
+  const abatementCap = 14172;
+  const employeeChargesRate = 0.22;
+  
+  // Résolution itérative pour trouver le net imposable
+  let netImposable = totalNetRemuneration * 1.2; // Estimation initiale
+  let iterations = 0;
+  const maxIterations = 50;
+  const tolerance = 1;
+  
+  while (iterations < maxIterations) {
+    // Calcul de l'abattement forfaitaire
+    const abatementAmount = Math.min(netImposable * abatementRate, abatementCap);
+    const taxableBase = netImposable - abatementAmount;
+    
+    // Calcul de l'IR
+    const incomeTax = calculateProgressiveIncomeTax(taxableBase);
+    
+    // Calcul du net après impôt
+    const netAfterTax = netImposable - incomeTax;
+    
+    // Vérification de la convergence
+    if (Math.abs(netAfterTax - totalNetRemuneration) < tolerance) {
+      break;
+    }
+    
+    // Ajustement pour la prochaine itération
+    const error = totalNetRemuneration - netAfterTax;
+    netImposable += error * 0.5; // Facteur d'amortissement pour la convergence
+    
+    iterations++;
+  }
+  
+  // Calcul du salaire brut à partir du net imposable
+  const grossSalary = netImposable / (1 - employeeChargesRate);
+  
+  return grossSalary;
+};
+
 const calculateScenario = (result: number, salaryPercentage: number): ScenarioResult => {
   // Constantes fiscales 2024
   const corporateTaxRate = 0.15; // 15% jusqu'à 42 500€, puis 25%
@@ -179,7 +243,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                 Rémunération nette totale
               </div>
               <div className="text-xs text-muted-foreground mt-1">
-                🏢 <span className="font-bold">{formatNumber(Math.round(data.result / (1 + 0.42)))} €</span><br />
+                🏢 <span className="font-bold">{formatNumber(Math.round(calculateEquivalentGrossSalary(scenario.totalPackage)))} €</span><br />
                 Mon salaire brut si j'étais salarié
               </div>
             </div>
