@@ -3,6 +3,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import { Share2 } from "lucide-react";
 import { SimulationData } from "@/pages/Index";
 
 interface SimulationFormProps {
@@ -19,6 +22,8 @@ const parseNumber = (value: string): number => {
 };
 
 const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
+  const { toast } = useToast();
+  
   const updateData = (updates: Partial<SimulationData>) => {
     const newData = { ...data, ...updates };
     
@@ -31,6 +36,32 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
     newData.result = newData.annualRevenue - newData.annualExpenses;
     
     onChange(newData);
+  };
+
+  const handleShare = async () => {
+    const params = new URLSearchParams();
+    params.set('billingType', data.billingType);
+    if (data.workDays) params.set('workDays', data.workDays.toString());
+    if (data.dailyRate) params.set('dailyRate', data.dailyRate.toString());
+    params.set('annualRevenue', data.annualRevenue.toString());
+    params.set('annualExpenses', data.annualExpenses.toString());
+    params.set('salaryPercentage', data.salaryPercentage.toString());
+    
+    const shareUrl = `${window.location.origin}?${params.toString()}`;
+    
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast({
+        title: "Lien copié !",
+        description: "Le lien de partage a été copié dans le presse-papier.",
+      });
+    } catch (err) {
+      toast({
+        title: "Erreur",
+        description: "Impossible de copier le lien. Veuillez réessayer.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -144,11 +175,22 @@ const SimulationForm = ({ data, onChange }: SimulationFormProps) => {
 
       {data.result > 0 && (
         <>
-          <div className="flex justify-end items-center space-x-2">
-            <span className="font-medium">Résultat avant impôts :</span>
-            <span className="text-xl font-bold text-foreground">
-              {formatNumber(data.result)} €
-            </span>
+          <div className="flex justify-between items-center">
+            <div className="flex items-center space-x-2">
+              <span className="font-medium">Résultat avant impôts :</span>
+              <span className="text-xl font-bold text-foreground">
+                {formatNumber(data.result)} €
+              </span>
+            </div>
+            <Button 
+              onClick={handleShare} 
+              variant="outline" 
+              size="sm"
+              className="flex items-center gap-2"
+            >
+              <Share2 className="h-4 w-4" />
+              Partager
+            </Button>
           </div>
 
           <Card className="bg-secondary/10 border-secondary/30">

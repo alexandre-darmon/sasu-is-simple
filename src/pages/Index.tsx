@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -25,6 +25,39 @@ const Index = () => {
     result: 0,
     salaryPercentage: 30,
   });
+
+  // Load data from URL parameters on mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const billingType = urlParams.get('billingType') as "daily" | "annual" | null;
+    const workDays = urlParams.get('workDays');
+    const dailyRate = urlParams.get('dailyRate');
+    const annualRevenue = urlParams.get('annualRevenue');
+    const annualExpenses = urlParams.get('annualExpenses');
+    const salaryPercentage = urlParams.get('salaryPercentage');
+
+    if (billingType || annualRevenue || annualExpenses) {
+      const newData: SimulationData = {
+        billingType: billingType || "annual",
+        workDays: workDays ? parseInt(workDays) : undefined,
+        dailyRate: dailyRate ? parseFloat(dailyRate) : undefined,
+        annualRevenue: annualRevenue ? parseFloat(annualRevenue) : 0,
+        annualExpenses: annualExpenses ? parseFloat(annualExpenses) : 0,
+        result: 0,
+        salaryPercentage: salaryPercentage ? parseFloat(salaryPercentage) : 30,
+      };
+
+      // Calculate annual revenue if billing daily
+      if (newData.billingType === "daily" && newData.workDays && newData.dailyRate) {
+        newData.annualRevenue = newData.workDays * newData.dailyRate;
+      }
+      
+      // Calculate result
+      newData.result = newData.annualRevenue - newData.annualExpenses;
+      
+      setSimulationData(newData);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
