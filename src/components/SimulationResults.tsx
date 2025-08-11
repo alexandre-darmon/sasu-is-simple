@@ -23,6 +23,8 @@ interface ScenarioResult {
   totalPackage: number;
   advantages: string[];
   disadvantages: string[];
+  employeeCharges: number;
+  taxableIncome: number;
 }
 
 const formatNumber = (value: number): string => {
@@ -38,7 +40,31 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
   const employerChargesRate = 0.42; // Approximation charges patronales
   const employeeChargesRate = 0.22; // Approximation charges salariales
   const flatTaxRate = 0.30; // PFU sur dividendes
-  const marginalTaxRate = 0.30; // Approximation TMI pour salaire
+  const abatementRate = 0.10; // Abattement forfaitaire 10%
+  const abatementCap = 14172; // Plafond abattement forfaitaire
+
+  // Barème progressif IR 2024 (1 part)
+  const calculateProgressiveIncomeTax = (taxableIncome: number): number => {
+    if (taxableIncome <= 11294) return 0;
+    
+    let tax = 0;
+    const brackets = [
+      { min: 0, max: 11294, rate: 0 },
+      { min: 11294, max: 28797, rate: 0.11 },
+      { min: 28797, max: 82341, rate: 0.30 },
+      { min: 82341, max: 177106, rate: 0.41 },
+      { min: 177106, max: Infinity, rate: 0.45 }
+    ];
+
+    for (const bracket of brackets) {
+      if (taxableIncome > bracket.min) {
+        const taxableAmount = Math.min(taxableIncome, bracket.max) - bracket.min;
+        tax += taxableAmount * bracket.rate;
+      }
+    }
+    
+    return tax;
+  };
 
   // Calcul mixte selon le pourcentage choisi
   const salaryPortion = result * (salaryPercentage / 100);
@@ -46,8 +72,14 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
   
   const grossSalary = salaryPortion / (1 + employerChargesRate);
   const employerCharges = salaryPortion - grossSalary;
-  const netSalary = grossSalary * (1 - employeeChargesRate);
-  const incomeTax = netSalary * marginalTaxRate;
+  const employeeCharges = grossSalary * employeeChargesRate;
+  const netSalary = grossSalary - employeeCharges;
+  
+  // Calcul de la base imposable avec abattement forfaitaire
+  const abatementAmount = Math.min(netSalary * abatementRate, abatementCap);
+  const taxableIncome = netSalary - abatementAmount;
+  
+  const incomeTax = calculateProgressiveIncomeTax(taxableIncome);
   const netSalaryAfterTax = netSalary - incomeTax;
 
   const corporateTax = dividendPortion > 42500 ? 
@@ -112,7 +144,9 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
     netDividends,
     totalPackage: netSalaryAfterTax + netDividends,
     advantages,
-    disadvantages
+    disadvantages,
+    employeeCharges,
+    taxableIncome
   };
 };
 
@@ -169,7 +203,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                           <span className="font-medium">{formatNumber(data.result * (data.salaryPercentage / 100))} €</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Charges patronales</span>
+                          <span>Charges patronales (42%)</span>
                           <span className="font-medium">{formatNumber(scenario.employerCharges)} €</span>
                         </div>
                         <div className="flex justify-between">
@@ -177,8 +211,16 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                           <span className="font-medium">{formatNumber(scenario.grossSalary)} €</span>
                         </div>
                         <div className="flex justify-between">
+                          <span>Charges salariales (22%)</span>
+                          <span className="font-medium">{formatNumber(scenario.employeeCharges)} €</span>
+                        </div>
+                        <div className="flex justify-between">
                           <span>Salaire net ({formatNumber(Math.round(scenario.netSalary / 12))}€/mois)</span>
                           <span className="font-medium">{formatNumber(scenario.netSalary)} €</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Base imposable</span>
+                          <span className="font-medium">{formatNumber(scenario.taxableIncome)} €</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Impôt sur le revenu</span>

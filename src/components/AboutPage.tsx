@@ -105,9 +105,39 @@ const AboutPage = () => {
                   <Badge variant="outline">30%</Badge>
                 </div>
                 <div className="flex justify-between">
-                  <span>TMI approximatif :</span>
-                  <Badge variant="outline">30%</Badge>
+                  <span>Abattement forfaitaire :</span>
+                  <Badge variant="outline">10% (max 14 172€)</Badge>
                 </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-t pt-4">
+            <h4 className="font-semibold mb-2">Barème progressif de l'impôt sur le revenu 2024 :</h4>
+            <div className="text-sm space-y-1 mb-4">
+              <div className="grid grid-cols-2 gap-4">
+                <span className="font-medium">Tranche de revenu imposable</span>
+                <span className="font-medium">Taux d'imposition</span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 text-muted-foreground">
+                <span>Jusqu'à 11 294 €</span>
+                <span>0 %</span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 text-muted-foreground">
+                <span>De 11 295 € à 28 797 €</span>
+                <span>11 %</span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 text-muted-foreground">
+                <span>De 28 798 € à 82 341 €</span>
+                <span>30 %</span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 text-muted-foreground">
+                <span>De 82 342 € à 177 106 €</span>
+                <span>41 %</span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 text-muted-foreground">
+                <span>Au-delà de 177 106 €</span>
+                <span>45 %</span>
               </div>
             </div>
           </div>
