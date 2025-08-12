@@ -233,8 +233,9 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
     try {
       await navigator.clipboard.writeText(shareUrl);
       toast({
-        title: "Lien copié !",
+        title: " ✅ Lien copié !",
         description: "Le lien de partage a été copié dans le presse-papier.",
+        className: "bg-green-50 border-green-200 text-green-800",
       });
     } catch (err) {
       toast({
