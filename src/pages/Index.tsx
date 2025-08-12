@@ -70,7 +70,7 @@ const Index = () => {
               </h1>
             </div>
             <p className="text-muted-foreground text-lg">
-              Trouvez le mix salaire-dividendes parfait pour votre SASU à l'IS ⚡️
+              Trouvez le mix salaire-dividendes parfait pour votre SASU à l'IS
             </p>
           </div>
 
