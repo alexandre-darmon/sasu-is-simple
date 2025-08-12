@@ -8,7 +8,7 @@ const AboutPage = () => {
       <div className="text-center">
         <h2 className="text-2xl font-bold mb-4">À propos du simulateur</h2>
         <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-          Notre simulateur vous aide à optimiser votre rémunération en tant que dirigeant de SASU, 
+          Notre simulateur vous aide à optimiser votre rémunération en tant que dirigeant de SASU à l'IS, 
           en calculant automatiquement les différents scénarios possibles selon la législation française.
         </p>
       </div>
