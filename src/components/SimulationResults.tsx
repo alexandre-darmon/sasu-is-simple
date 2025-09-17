@@ -2,11 +2,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { SimulationData } from "@/pages/Index";
-import { TrendingUp, DollarSign, Percent, Share2 } from "lucide-react";
+import { TrendingUp, DollarSign, Percent, Share2, ChevronDown } from "lucide-react";
+import { useState } from "react";
 
 interface SimulationResultsProps {
   data: SimulationData;
+}
+
+interface AdvantageDisadvantage {
+  title: string;
+  description: string;
 }
 
 interface ScenarioResult {
@@ -23,8 +30,8 @@ interface ScenarioResult {
   dividendTax: number;
   netDividends: number;
   totalPackage: number;
-  advantages: string[];
-  disadvantages: string[];
+  advantages: AdvantageDisadvantage[];
+  disadvantages: AdvantageDisadvantage[];
   employeeCharges: number;
   taxableIncome: number;
 }
@@ -155,41 +162,95 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
   const dividendTax = netDividendPortion * flatTaxRate;
   const netDividends = netDividendPortion - dividendTax;
 
-  let advantages: string[] = [];
-  let disadvantages: string[] = [];
+  let advantages: AdvantageDisadvantage[] = [];
+  let disadvantages: AdvantageDisadvantage[] = [];
 
   if (salaryPercentage === 0) {
     advantages = [
-      "💰 Charges sociales minimales",
-      "📊 Taux d'imposition fixe (30%)",
-      "🎯 Flexibilité de versement"
+      {
+        title: "💰 Charges sociales minimales",
+        description: "Pas de charges patronales ni salariales sur les dividendes, ce qui représente une économie significative par rapport au salaire (environ 64% d'économie sur les charges)."
+      },
+      {
+        title: "📊 Taux d'imposition fixe (30%)",
+        description: "La flat tax de 30% sur les dividendes offre une prévisibilité parfaite, contrairement au barème progressif de l'IR qui peut atteindre 45% selon vos revenus."
+      },
+      {
+        title: "🎯 Flexibilité de versement",
+        description: "Vous choisissez quand et combien verser en dividendes selon vos besoins de trésorerie, contrairement au salaire qui doit être versé mensuellement."
+      }
     ];
     disadvantages = [
-      "⚠️ Pas de protection sociale",
-      "🚫 Pas de droits retraite",
-      "🔍 Risque en cas de contrôle fiscal"
+      {
+        title: "⚠️ Pas de protection sociale",
+        description: "Aucune couverture maladie, accident du travail, ou assurance chômage. Vous devez souscrire à une couverture privée ou rester affilié au régime général."
+      },
+      {
+        title: "🚫 Pas de droits retraite",
+        description: "Aucune cotisation retraite, ce qui réduit vos droits futurs. Il faudra cotiser volontairement ou constituer une épargne retraite privée."
+      },
+      {
+        title: "🔍 Risque en cas de contrôle fiscal",
+        description: "L'administration peut requalifier les dividendes en rémunération si elle estime que vous ne vous versez aucun salaire pour votre travail effectif."
+      }
     ];
   } else if (salaryPercentage === 100) {
     advantages = [
-      "🛡️ Protection sociale maximale",
-      "🏦 Droits retraite complets",
-      "📋 Simplicité administrative"
+      {
+        title: "🛡️ Protection sociale maximale",
+        description: "Couverture complète : maladie, maternité, accident du travail, chômage, et formation professionnelle. Sécurité maximale pour vous et votre famille."
+      },
+      {
+        title: "🏦 Droits retraite complets",
+        description: "Cotisations maximales pour la retraite de base et complémentaire, vous permettant de constituer des droits importants pour votre future pension."
+      },
+      {
+        title: "📋 Simplicité administrative",
+        description: "Gestion simplifiée avec uniquement des bulletins de paie à produire, pas de gestion de dividendes ni d'assemblées générales à organiser."
+      }
     ];
     disadvantages = [
-      "💸 Charges sociales élevées",
-      "📈 Imposition progressive",
-      "🔒 Moins de flexibilité"
+      {
+        title: "💸 Charges sociales élevées",
+        description: "Environ 64% de charges totales (patronales + salariales) sur le salaire brut, ce qui réduit significativement votre net disponible."
+      },
+      {
+        title: "📈 Imposition progressive",
+        description: "Soumis au barème progressif de l'IR (jusqu'à 45%) plus les prélèvements sociaux, alors que les dividendes bénéficient d'un taux fixe de 30%."
+      },
+      {
+        title: "🔒 Moins de flexibilité",
+        description: "Obligation de verser le salaire chaque mois, même si l'entreprise traverse des difficultés temporaires de trésorerie."
+      }
     ];
   } else {
     advantages = [
-      "⚖️ Équilibre optimal",
-      "🛡️ Protection sociale partielle",
-      "💡 Optimisation fiscale"
+      {
+        title: "⚖️ Équilibre optimal",
+        description: "Combine les avantages du salaire (protection sociale) et des dividendes (optimisation fiscale) pour maximiser votre rémunération nette totale."
+      },
+      {
+        title: "🛡️ Protection sociale partielle",
+        description: "Maintien d'une couverture sociale de base grâce au salaire, tout en optimisant la fiscalité avec une part de dividendes."
+      },
+      {
+        title: "💡 Optimisation fiscale",
+        description: "Stratégie recommandée par les experts-comptables pour équilibrer sécurité sociale et optimisation fiscale selon votre situation personnelle."
+      }
     ];
     disadvantages = [
-      "📄 Complexité administrative",
-      "💸 Charges sociales partielles",
-      "🔄 Gestion mixte des revenus"
+      {
+        title: "📄 Complexité administrative",
+        description: "Gestion double : bulletins de paie ET procédures de distribution de dividendes (AG, PV, déclarations fiscales spécifiques)."
+      },
+      {
+        title: "💸 Charges sociales partielles",
+        description: "Bien qu'optimisées, vous payez toujours des charges sociales sur la partie salaire, ce qui représente un coût non négligeable."
+      },
+      {
+        title: "🔄 Gestion mixte des revenus",
+        description: "Nécessite une planification financière plus complexe car vos revenus proviennent de deux sources avec des modalités différentes."
+      }
     ];
   }
 
@@ -218,6 +279,28 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
 
 const SimulationResults = ({ data }: SimulationResultsProps) => {
   const { toast } = useToast();
+  const [expandedAdvantages, setExpandedAdvantages] = useState<Set<number>>(new Set());
+  const [expandedDisadvantages, setExpandedDisadvantages] = useState<Set<number>>(new Set());
+
+  const toggleAdvantage = (index: number) => {
+    const newExpanded = new Set(expandedAdvantages);
+    if (newExpanded.has(index)) {
+      newExpanded.delete(index);
+    } else {
+      newExpanded.add(index);
+    }
+    setExpandedAdvantages(newExpanded);
+  };
+
+  const toggleDisadvantage = (index: number) => {
+    const newExpanded = new Set(expandedDisadvantages);
+    if (newExpanded.has(index)) {
+      newExpanded.delete(index);
+    } else {
+      newExpanded.add(index);
+    }
+    setExpandedDisadvantages(newExpanded);
+  };
 
   const handleShare = async () => {
     const params = new URLSearchParams();
@@ -380,23 +463,55 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300">
                     <h5 className="font-medium text-green-800 mb-3">✅ Avantages</h5>
-                    <ul className="space-y-1 text-sm">
+                    <div className="space-y-2">
                       {scenario.advantages.map((advantage, index) => (
-                        <li key={index} className="flex items-start">
-                          <span>{advantage}</span>
-                        </li>
+                        <Collapsible
+                          key={index}
+                          open={expandedAdvantages.has(index)}
+                          onOpenChange={() => toggleAdvantage(index)}
+                        >
+                          <CollapsibleTrigger className="flex items-center justify-between w-full text-left p-2 hover:bg-green-100 rounded transition-colors">
+                            <span className="text-sm font-medium">{advantage.title}</span>
+                            <ChevronDown 
+                              className={`h-4 w-4 text-green-600 transition-transform ${
+                                expandedAdvantages.has(index) ? 'rotate-180' : ''
+                              }`} 
+                            />
+                          </CollapsibleTrigger>
+                          <CollapsibleContent className="px-2 pb-2">
+                            <p className="text-xs text-green-700 mt-1 leading-relaxed">
+                              {advantage.description}
+                            </p>
+                          </CollapsibleContent>
+                        </Collapsible>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                   <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-300">
                     <h5 className="font-medium text-red-800 mb-3">⚠️ Inconvénients</h5>
-                    <ul className="space-y-1 text-sm">
+                    <div className="space-y-2">
                       {scenario.disadvantages.map((disadvantage, index) => (
-                        <li key={index} className="flex items-start">
-                          <span>{disadvantage}</span>
-                        </li>
+                        <Collapsible
+                          key={index}
+                          open={expandedDisadvantages.has(index)}
+                          onOpenChange={() => toggleDisadvantage(index)}
+                        >
+                          <CollapsibleTrigger className="flex items-center justify-between w-full text-left p-2 hover:bg-red-100 rounded transition-colors">
+                            <span className="text-sm font-medium">{disadvantage.title}</span>
+                            <ChevronDown 
+                              className={`h-4 w-4 text-red-600 transition-transform ${
+                                expandedDisadvantages.has(index) ? 'rotate-180' : ''
+                              }`} 
+                            />
+                          </CollapsibleTrigger>
+                          <CollapsibleContent className="px-2 pb-2">
+                            <p className="text-xs text-red-700 mt-1 leading-relaxed">
+                              {disadvantage.description}
+                            </p>
+                          </CollapsibleContent>
+                        </Collapsible>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 </div>
               </div>
