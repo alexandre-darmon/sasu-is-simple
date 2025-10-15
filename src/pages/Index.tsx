@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { z } from "zod";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -6,6 +7,16 @@ import { AlertTriangle, Calculator } from "lucide-react";
 import SimulationForm from "@/components/SimulationForm";
 import SimulationResults from "@/components/SimulationResults";
 import AboutPage from "@/components/AboutPage";
+
+// URL parameters validation schema
+const urlParamsSchema = z.object({
+  billingType: z.enum(['daily', 'annual']).optional(),
+  workDays: z.coerce.number().min(0).max(365).optional(),
+  dailyRate: z.coerce.number().min(0).max(100000).optional(),
+  annualRevenue: z.coerce.number().min(0).max(10000000).optional(),
+  annualExpenses: z.coerce.number().min(0).max(10000000).optional(),
+  salaryPercentage: z.coerce.number().min(0).max(100).optional(),
+});
 
 export interface SimulationData {
   billingType: "daily" | "annual";
@@ -29,22 +40,33 @@ const Index = () => {
   // Load data from URL parameters on mount
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    const billingType = urlParams.get('billingType') as "daily" | "annual" | null;
-    const workDays = urlParams.get('workDays');
-    const dailyRate = urlParams.get('dailyRate');
-    const annualRevenue = urlParams.get('annualRevenue');
-    const annualExpenses = urlParams.get('annualExpenses');
-    const salaryPercentage = urlParams.get('salaryPercentage');
+    
+    // Create object from URL params for validation
+    const paramsObject: Record<string, string> = {};
+    urlParams.forEach((value, key) => {
+      paramsObject[key] = value;
+    });
 
-    if (billingType || annualRevenue || annualExpenses) {
+    // Validate URL parameters
+    const validationResult = urlParamsSchema.safeParse(paramsObject);
+    
+    if (!validationResult.success) {
+      // Invalid parameters - ignore them silently for better UX
+      console.warn('Invalid URL parameters detected and ignored:', validationResult.error.errors);
+      return;
+    }
+
+    const validatedParams = validationResult.data;
+    
+    if (validatedParams.billingType || validatedParams.annualRevenue || validatedParams.annualExpenses) {
       const newData: SimulationData = {
-        billingType: billingType || "annual",
-        workDays: workDays ? parseInt(workDays) : undefined,
-        dailyRate: dailyRate ? parseFloat(dailyRate) : undefined,
-        annualRevenue: annualRevenue ? parseFloat(annualRevenue) : 0,
-        annualExpenses: annualExpenses ? parseFloat(annualExpenses) : 0,
+        billingType: validatedParams.billingType || "annual",
+        workDays: validatedParams.workDays,
+        dailyRate: validatedParams.dailyRate,
+        annualRevenue: validatedParams.annualRevenue || 0,
+        annualExpenses: validatedParams.annualExpenses || 0,
         result: 0,
-        salaryPercentage: salaryPercentage ? parseFloat(salaryPercentage) : 30,
+        salaryPercentage: validatedParams.salaryPercentage || 30,
       };
 
       // Calculate annual revenue if billing daily
