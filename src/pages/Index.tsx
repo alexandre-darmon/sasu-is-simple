@@ -7,7 +7,6 @@ import { AlertTriangle, Calculator } from "lucide-react";
 import SimulationForm from "@/components/SimulationForm";
 import SimulationResults from "@/components/SimulationResults";
 import AboutPage from "@/components/AboutPage";
-import logo from "@/assets/logo.png";
 
 // URL parameters validation schema
 const urlParamsSchema = z.object({
@@ -87,8 +86,7 @@ const Index = () => {
       <div className="container mx-auto py-8 px-4">
         <div className="max-w-6xl mx-auto">
           <header className="text-center mb-8">
-            <div className="flex items-center justify-center mb-4 gap-4">
-              <img src={logo} alt="SASU IS Simple Logo" className="h-16 w-16" />
+            <div className="flex items-center justify-center mb-4">
               <h1 className="text-3xl font-bold text-foreground">
                 SASU IS Simple - Simulateur de Rémunération
               </h1>
