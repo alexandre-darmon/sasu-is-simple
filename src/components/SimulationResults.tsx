@@ -40,7 +40,7 @@ const formatNumber = (value: number): string => {
   return new Intl.NumberFormat("fr-FR", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-  }).format(value) + '\u00A0€';
+  }).format(value);
 };
 
 // Fonction pour calculer l'IR progressif
@@ -351,13 +351,13 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
             </div>
             <div className="text-right">
               <div className="text-2xl font-bold text-foreground">
-                🤑 {formatNumber(scenario.totalPackage)}
+                🤑 {formatNumber(scenario.totalPackage)} €
               </div>
               <div className="text-sm text-muted-foreground">
                 Rémunération nette totale
               </div>
               <div className="text-xs text-muted-foreground mt-1">
-                🏢 <span className="font-bold">{formatNumber(Math.round(calculateEquivalentGrossSalary(scenario.totalPackage)))}</span><br />
+                🏢 <span className="font-bold">{formatNumber(Math.round(calculateEquivalentGrossSalary(scenario.totalPackage)))} €</span><br />
                 Mon salaire brut si j'étais salarié
               </div>
             </div>
@@ -389,36 +389,36 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                       <div className="space-y-2">
                         <div className="flex justify-between">
                           <span>Base salaire ({data.salaryPercentage}%)</span>
-                          <span className="font-medium">{formatNumber(data.result * (data.salaryPercentage / 100))}</span>
+                          <span className="font-medium">{formatNumber(data.result * (data.salaryPercentage / 100))} €</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Charges patronales (42%)</span>
-                          <span className="font-medium">{formatNumber(scenario.employerCharges)}</span>
+                          <span className="font-medium">{formatNumber(scenario.employerCharges)} €</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Salaire brut ({formatNumber(Math.round(scenario.grossSalary / 12))}/mois)</span>
-                          <span className="font-medium">{formatNumber(scenario.grossSalary)}</span>
+                          <span>Salaire brut ({formatNumber(Math.round(scenario.grossSalary / 12))}€/mois)</span>
+                          <span className="font-medium">{formatNumber(scenario.grossSalary)} €</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Charges salariales (22%)</span>
-                          <span className="font-medium">{formatNumber(scenario.employeeCharges)}</span>
+                          <span className="font-medium">{formatNumber(scenario.employeeCharges)} €</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Salaire net ({formatNumber(Math.round(scenario.netSalary / 12))}/mois)</span>
-                          <span className="font-medium">{formatNumber(scenario.netSalary)}</span>
+                          <span>Salaire net ({formatNumber(Math.round(scenario.netSalary / 12))}€/mois)</span>
+                          <span className="font-medium">{formatNumber(scenario.netSalary)} €</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Base imposable</span>
-                          <span className="font-medium">{formatNumber(scenario.taxableIncome)}</span>
+                          <span className="font-medium">{formatNumber(scenario.taxableIncome)} €</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Impôt sur le revenu</span>
-                          <span className="font-medium">{formatNumber(scenario.incomeTax)}</span>
+                          <span className="font-medium">{formatNumber(scenario.incomeTax)} €</span>
                         </div>
                       </div>
                       <div className="flex justify-between border-t border-blue-200 pt-2 font-bold mt-auto mb-3">
-                        <span className="whitespace-nowrap">Salaire net après impôt ({formatNumber(Math.round(scenario.netSalaryAfterTax / 12))}/mois)</span>
-                        <span className="whitespace-nowrap">{formatNumber(scenario.netSalaryAfterTax)}</span>
+                        <span>Salaire net après impôt ({formatNumber(Math.round(scenario.netSalaryAfterTax / 12))}€/mois)</span>
+                        <span>{formatNumber(scenario.netSalaryAfterTax)} €</span>
                       </div>
                     </div>
                   </div>
@@ -431,24 +431,24 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                       <div className="space-y-2">
                         <div className="flex justify-between">
                           <span>Base dividendes ({100 - data.salaryPercentage}%)</span>
-                          <span className="font-medium">{formatNumber(data.result * ((100 - data.salaryPercentage) / 100))}</span>
+                          <span className="font-medium">{formatNumber(data.result * ((100 - data.salaryPercentage) / 100))} €</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Impôt sur les sociétés</span>
-                          <span className="font-medium">{formatNumber(scenario.corporateTax)}</span>
+                          <span className="font-medium">{formatNumber(scenario.corporateTax)} €</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Dividendes bruts</span>
-                          <span className="font-medium">{formatNumber(scenario.dividends)}</span>
+                          <span className="font-medium">{formatNumber(scenario.dividends)} €</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Flat tax (30%)</span>
-                          <span className="font-medium">{formatNumber(scenario.dividendTax)}</span>
+                          <span className="font-medium">{formatNumber(scenario.dividendTax)} €</span>
                         </div>
                       </div>
                       <div className="flex justify-between border-t border-purple-200 pt-2 font-bold mt-auto">
                         <span>Dividendes nets</span>
-                        <span>{formatNumber(scenario.netDividends)}</span>
+                        <span>{formatNumber(scenario.netDividends)} €</span>
                       </div>
                     </div>
                   </div>
