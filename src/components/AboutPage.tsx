@@ -5,13 +5,13 @@ import { Building2, Calculator, Shield, Users } from "lucide-react";
 const AboutPage = () => {
   return (
     <div className="space-y-8">
-      <div className="text-center">
-        <h2 className="text-2xl font-bold mb-4">À propos du simulateur</h2>
+      <header className="text-center">
+        <h2 className="text-2xl font-bold mb-4">À propos du simulateur de rémunération SASU</h2>
         <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
           Notre simulateur vous aide à optimiser votre rémunération en tant que dirigeant de SASU à l'IS, 
-          en calculant automatiquement les différents scénarios possibles selon la législation française.
+          en calculant automatiquement les différents scénarios possibles selon la législation française 2024.
         </p>
-      </div>
+      </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card>
@@ -150,6 +150,58 @@ const AboutPage = () => {
               <li>• Les calculs sont simplifiés à des fins d'estimation</li>
               <li>• Consultez un expert-comptable pour une analyse personnalisée</li>
             </ul>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="border-accent/20 bg-accent/5">
+        <CardHeader>
+          <CardTitle className="text-accent">Questions fréquentes (FAQ)</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div>
+            <h4 className="font-semibold mb-2 text-foreground">Comment optimiser ma rémunération en SASU à l'IS ?</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Pour optimiser votre rémunération en SASU soumise à l'IS, vous devez trouver le bon équilibre entre salaire et dividendes. 
+              Le salaire génère des charges sociales (environ 64% du brut) mais est déductible de l'IS. Les dividendes sont soumis à 
+              la flat tax de 30% mais n'ont pas de charges sociales. Notre simulateur calcule automatiquement le mix optimal selon votre situation.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-2 text-foreground">Quelle est la différence entre salaire et dividendes en SASU ?</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Le salaire est soumis aux charges sociales (42% patronales + 22% salariales) et à l'impôt sur le revenu progressif, 
+              mais il est déductible de l'impôt sur les sociétés. Les dividendes sont prélevés sur le bénéfice net après IS (15% ou 25%) 
+              et sont soumis à la flat tax de 30% (12,8% IR + 17,2% prélèvements sociaux). Les dividendes ne donnent pas de droits à la retraite.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-2 text-foreground">Puis-je me verser uniquement des dividendes en SASU ?</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Oui, vous pouvez vous verser uniquement des dividendes en SASU. Cependant, cette stratégie présente des inconvénients : 
+              aucun droit à la retraite, pas d'assurance chômage, IS plus élevé (car pas de charges déductibles), et pas d'abattement 
+              forfaitaire de 10%. Dans la plupart des cas, un mix salaire/dividendes est plus avantageux fiscalement et socialement.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-2 text-foreground">Comment calculer l'impôt sur les sociétés pour ma SASU ?</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              L'impôt sur les sociétés est calculé sur le bénéfice imposable de votre SASU. Le taux est de 15% jusqu'à 42 500€ 
+              de bénéfice (si CA {"<"} 10M€), puis 25% au-delà. Le bénéfice imposable = Chiffre d'affaires - Charges déductibles 
+              (dont les salaires et charges sociales). Notre simulateur intègre automatiquement ces taux pour calculer votre situation optimale.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-2 text-foreground">Quels sont les taux de charges sociales en SASU en 2024 ?</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              En 2024, les charges sociales en SASU pour un dirigeant assimilé salarié sont d'environ 64% du salaire brut : 
+              42% de charges patronales et 22% de charges salariales. Ces charges couvrent la sécurité sociale, la retraite, 
+              la prévoyance et les allocations familiales. Elles sont déductibles de l'impôt sur les sociétés, ce qui réduit l'impact fiscal global.
+            </p>
           </div>
         </CardContent>
       </Card>

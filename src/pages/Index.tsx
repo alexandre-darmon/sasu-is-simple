@@ -63,60 +63,64 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto py-8 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8">
+          <header className="text-center mb-8">
             <div className="flex items-center justify-center mb-4">
               <h1 className="text-3xl font-bold text-foreground">
-                SASU IS Simple
+                SASU IS Simple - Simulateur de Rémunération 2024
               </h1>
             </div>
             <p className="text-muted-foreground text-lg">
-              Trouvez le mix salaire-dividendes parfait pour votre SASU à l'IS
+              Optimisez votre rémunération : trouvez le mix salaire-dividendes parfait pour votre SASU à l'Impôt sur les Sociétés
             </p>
-          </div>
+          </header>
 
           <Tabs defaultValue="simulation" className="w-full">
             <TabsContent value="simulation" className="space-y-8">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-1">
-                  <Card>
-                    <CardHeader>
-                      <CardTitle>Vos informations</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <SimulationForm
-                        data={simulationData}
-                        onChange={setSimulationData}
-                      />
-                    </CardContent>
-                  </Card>
-                </div>
+              <main>
+                <section className="grid grid-cols-1 lg:grid-cols-3 gap-8" aria-label="Simulateur de rémunération SASU">
+                  <article className="lg:col-span-1">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Vos informations financières</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <SimulationForm
+                          data={simulationData}
+                          onChange={setSimulationData}
+                        />
+                      </CardContent>
+                    </Card>
+                  </article>
 
-                <div className="lg:col-span-2">
-                  <SimulationResults data={simulationData} />
-                </div>
-              </div>
+                  <section className="lg:col-span-2" aria-label="Résultats de la simulation">
+                    <SimulationResults data={simulationData} />
+                  </section>
+                </section>
+              </main>
             </TabsContent>
 
             <TabsContent value="about">
-              <AboutPage />
+              <article>
+                <AboutPage />
+              </article>
             </TabsContent>
 
             {/* Footer */}
-            <div className="mt-16 pt-8 border-t border-border">
-              <div className="flex flex-col items-center space-y-4">
+            <footer className="mt-16 pt-8 border-t border-border">
+              <nav className="flex flex-col items-center space-y-4" aria-label="Navigation principale">
                 <TabsList className="grid w-full max-w-md grid-cols-2">
                   <TabsTrigger value="simulation">📊 Simulation</TabsTrigger>
                   <TabsTrigger value="about">ℹ️ À propos</TabsTrigger>
                 </TabsList>
                 
                 <p className="text-xs text-muted-foreground text-center opacity-60">
-                  Ces calculs sont indicatifs et ne remplacent pas les conseils d'un expert-comptable.
+                  Ces calculs sont indicatifs et ne remplacent pas les conseils d'un expert-comptable agréé.
                 </p>
                 <p className="text-xs text-muted-foreground text-center">
-                  Fait avec 🧡 par <a href="https://www.linkedin.com/in/alexdarmon" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Alex</a>
+                  Fait avec 🧡 par <a href="https://www.linkedin.com/in/alexdarmon" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline" aria-label="Profil LinkedIn d'Alex Darmon">Alex Darmon</a>
                 </p>
-              </div>
-            </div>
+              </nav>
+            </footer>
           </Tabs>
         </div>
       </div>
