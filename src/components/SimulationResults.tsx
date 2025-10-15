@@ -416,7 +416,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                           <span className="font-medium">{formatNumber(scenario.incomeTax)} €</span>
                         </div>
                       </div>
-                      <div className="flex justify-between border-t border-blue-200 pt-2 font-bold mt-auto">
+                      <div className="flex justify-between border-t border-blue-200 pt-2 font-bold mt-auto mb-3">
                         <span>Salaire net après impôt ({formatNumber(Math.round(scenario.netSalaryAfterTax / 12))}€/mois)</span>
                         <span>{formatNumber(scenario.netSalaryAfterTax)} €</span>
                       </div>
