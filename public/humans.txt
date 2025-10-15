@@ -1,0 +1,17 @@
+/* TEAM */
+Project: SASU IS Simple
+Site: https://www.sasu-is-simple.com
+Description: Simulateur gratuit pour optimiser la rémunération en SASU
+Location: France
+
+/* SITE */
+Last update: 2025/10/15
+Languages: Français
+Standards: HTML5, CSS3, JavaScript, React, TypeScript
+Components: React 18, Vite, Tailwind CSS, shadcn/ui
+Software: Lovable
+
+/* PURPOSE */
+Helping French entrepreneurs optimize their SASU compensation
+Free, secure, and compliant with French tax regulations
+Instant salary/dividend calculations with detailed breakdowns

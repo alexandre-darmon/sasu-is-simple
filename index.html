@@ -3,7 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Theme Color for Mobile Browsers -->
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    
+    <!-- DNS Prefetch & Preconnect for Performance -->
+    <link rel="dns-prefetch" href="https://www.sasu-is-simple.com" />
+    <link rel="preconnect" href="https://www.sasu-is-simple.com" crossorigin />
+    
     <link rel="canonical" href="https://www.sasu-is-simple.com/" />
+    
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    
+    <!-- Humans -->
+    <link rel="author" href="/humans.txt" />
     
     <!-- Primary Meta Tags -->
     <title>Simulateur SASU IS Simple - Optimisez Salaire & Dividendes</title>
@@ -105,6 +121,68 @@
           }
         }
       ]
+    }
+    </script>
+
+    <!-- Structured Data - Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "SASU IS Simple",
+      "url": "https://www.sasu-is-simple.com",
+      "logo": "https://www.sasu-is-simple.com/favicon.ico",
+      "description": "Simulateur gratuit pour optimiser la rémunération des dirigeants de SASU à l'impôt sur les sociétés",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "availableLanguage": ["French"]
+      },
+      "areaServed": "FR",
+      "sameAs": []
+    }
+    </script>
+
+    <!-- Structured Data - HowTo -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Comment optimiser votre rémunération en SASU avec notre simulateur",
+      "description": "Guide étape par étape pour calculer le mix optimal salaire/dividendes en SASU",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Choisir le mode de facturation",
+          "text": "Sélectionnez si vous facturez au TJM (tarif journalier moyen) ou au CA annuel",
+          "position": 1
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Saisir votre chiffre d'affaires",
+          "text": "Entrez votre CA annuel prévisionnel ou votre TJM et nombre de jours travaillés",
+          "position": 2
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Indiquer vos charges",
+          "text": "Renseignez vos charges d'exploitation annuelles (hors salaire)",
+          "position": 3
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Ajuster le mix salaire/dividendes",
+          "text": "Utilisez le curseur pour tester différentes répartitions entre salaire et dividendes",
+          "position": 4
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Analyser les résultats",
+          "text": "Consultez le tableau détaillé avec IS, charges sociales, flat tax et revenu net final",
+          "position": 5
+        }
+      ],
+      "totalTime": "PT5M"
     }
     </script>
 
