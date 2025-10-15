@@ -9,7 +9,7 @@ const AboutPage = () => {
         <h2 className="text-2xl font-bold mb-4">À propos du simulateur de rémunération SASU</h2>
         <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
           Notre simulateur vous aide à optimiser votre rémunération en tant que dirigeant de SASU à l'IS, 
-          en calculant automatiquement les différents scénarios possibles selon la législation française 2024.
+          en calculant automatiquement les différents scénarios possibles selon la législation française.
         </p>
       </header>
 
@@ -83,7 +83,7 @@ const AboutPage = () => {
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <h4 className="font-semibold mb-2">Hypothèses fiscales 2024 :</h4>
+            <h4 className="font-semibold mb-2">Hypothèses fiscales :</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div className="space-y-2">
                 <div className="flex justify-between">
@@ -113,7 +113,7 @@ const AboutPage = () => {
           </div>
           
           <div className="border-t pt-4">
-            <h4 className="font-semibold mb-2">Barème progressif de l'impôt sur le revenu 2024 :</h4>
+            <h4 className="font-semibold mb-2">Barème progressif de l'impôt sur le revenu :</h4>
             <div className="text-sm space-y-1 mb-4">
               <div className="grid grid-cols-2 gap-4">
                 <span className="font-medium">Tranche de revenu imposable</span>
@@ -196,9 +196,9 @@ const AboutPage = () => {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-2 text-foreground">Quels sont les taux de charges sociales en SASU en 2024 ?</h4>
+            <h4 className="font-semibold mb-2 text-foreground">Quels sont les taux de charges sociales en SASU ?</h4>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              En 2024, les charges sociales en SASU pour un dirigeant assimilé salarié sont d'environ 64% du salaire brut : 
+              Les charges sociales en SASU pour un dirigeant assimilé salarié sont d'environ 64% du salaire brut :
               42% de charges patronales et 22% de charges salariales. Ces charges couvrent la sécurité sociale, la retraite, 
               la prévoyance et les allocations familiales. Elles sont déductibles de l'impôt sur les sociétés, ce qui réduit l'impact fiscal global.
             </p>

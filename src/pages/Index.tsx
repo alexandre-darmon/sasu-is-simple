@@ -66,7 +66,7 @@ const Index = () => {
           <header className="text-center mb-8">
             <div className="flex items-center justify-center mb-4">
               <h1 className="text-3xl font-bold text-foreground">
-                SASU IS Simple - Simulateur de Rémunération 2024
+                SASU IS Simple - Simulateur de Rémunération
               </h1>
             </div>
             <p className="text-muted-foreground text-lg">
