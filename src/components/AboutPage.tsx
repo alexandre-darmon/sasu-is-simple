@@ -102,7 +102,7 @@ const AboutPage = () => {
               <div className="space-y-2">
                 <div className="flex justify-between">
                   <span>Flat tax dividendes :</span>
-                  <Badge variant="outline">30%</Badge>
+                  <Badge variant="outline">31,4%</Badge>
                 </div>
                 <div className="flex justify-between">
                   <span>Abattement forfaitaire :</span>
@@ -164,7 +164,7 @@ const AboutPage = () => {
             <p className="text-sm text-muted-foreground leading-relaxed">
               Pour optimiser votre rémunération en SASU soumise à l'IS, vous devez trouver le bon équilibre entre salaire et dividendes. 
               Le salaire génère des charges sociales (environ 64% du brut) mais est déductible de l'IS. Les dividendes sont soumis à 
-              la flat tax de 30% mais n'ont pas de charges sociales. Notre simulateur calcule automatiquement le mix optimal selon votre situation.
+              la flat tax de 31,4% mais n'ont pas de charges sociales. Notre simulateur calcule automatiquement le mix optimal selon votre situation.
             </p>
           </div>
 
@@ -173,7 +173,7 @@ const AboutPage = () => {
             <p className="text-sm text-muted-foreground leading-relaxed">
               Le salaire est soumis aux charges sociales (42% patronales + 22% salariales) et à l'impôt sur le revenu progressif, 
               mais il est déductible de l'impôt sur les sociétés. Les dividendes sont prélevés sur le bénéfice net après IS (15% ou 25%) 
-              et sont soumis à la flat tax de 30% (12,8% IR + 17,2% prélèvements sociaux). Les dividendes ne donnent pas de droits à la retraite.
+              et sont soumis à la flat tax de 31,4% (12,8% IR + 17,2% prélèvements sociaux). Les dividendes ne donnent pas de droits à la retraite.
             </p>
           </div>
 
