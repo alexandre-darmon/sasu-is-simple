@@ -173,7 +173,7 @@ const AboutPage = () => {
             <p className="text-sm text-muted-foreground leading-relaxed">
               Le salaire est soumis aux charges sociales (42% patronales + 22% salariales) et à l'impôt sur le revenu progressif, 
               mais il est déductible de l'impôt sur les sociétés. Les dividendes sont prélevés sur le bénéfice net après IS (15% ou 25%) 
-              et sont soumis à la flat tax de 31,4% (12,8% IR + 17,2% prélèvements sociaux). Les dividendes ne donnent pas de droits à la retraite.
+              et sont soumis à la flat tax de 31,4% (12,8% IR + 18,6% prélèvements sociaux). Les dividendes ne donnent pas de droits à la retraite.
             </p>
           </div>
 
