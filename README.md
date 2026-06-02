@@ -1,73 +1,97 @@
-# Welcome to your Lovable project
+# SASU IS Simple — Simulateur de rémunération dirigeant
 
-## Project info
+**La rémunération d'un président de SASU à l'IS, c'est compliqué. Cet outil, non.**
 
-**URL**: https://lovable.dev/projects/9c2338b2-21fd-4926-b99d-cd3fa9567c45
+➡️ **[Accéder au simulateur →](https://www.sasu-is-simple.fr)**
 
-## How can I edit this code?
+-----
 
-There are several ways of editing your application.
+## Pourquoi ce projet ?
 
-**Use Lovable**
+En passant en SASU à l'IS, je me suis retrouvé face à une question simple en apparence : **combien me verser en salaire, et combien en dividendes ?**
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/9c2338b2-21fd-4926-b99d-cd3fa9567c45) and start prompting.
+La réponse implique des dizaines de variables interdépendantes — charges patronales, charges salariales, impôt sur les sociétés, flat tax, impôt sur le revenu, protection sociale. Mon expert-comptable pouvait me donner une réponse. Pas dix. Or ce dont j'avais besoin, c'était d'**explorer** : tester 70/30, puis 50/50, puis 80/20, et voir en temps réel l'impact sur ma rémunération nette.
 
-Changes made via Lovable will be committed automatically to this repo.
+Les outils existants m'obligeaient à ressaisir toutes mes données à chaque simulation. Certains ne détaillaient pas les calculs. D'autres supposaient une formation comptable que je n'avais pas.
 
-**Use your preferred IDE**
+J'ai construit SASU IS Simple pour résoudre mon propre problème — et celui de tous les freelances qui se posent la même question chaque année.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+-----
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Ce que le simulateur calcule
 
-Follow these steps:
+**Inputs**
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- Chiffre d'affaires annuel HT (ou TJM × nombre de jours facturés)
+- Charges annuelles de la société
+- Répartition souhaitée salaire / dividendes (slider interactif)
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+**Outputs — détail complet**
 
-# Step 3: Install the necessary dependencies.
-npm i
+|Poste                        |Détail                                      |
+|-----------------------------|--------------------------------------------|
+|Résultat avant impôts        |CA HT − charges                             |
+|Base salaire brut            |Part salaire × résultat                     |
+|Charges patronales (42%)     |Sur le salaire brut                         |
+|Charges salariales (22%)     |Sur le salaire brut                         |
+|Salaire net après IR         |Après impôt sur le revenu                   |
+|Base dividendes              |Résultat − salaire brut − charges patronales|
+|Impôt sur les sociétés       |15% ou 25% selon le bénéfice                |
+|Dividendes bruts             |Bénéfice net IS                             |
+|Flat tax (31,4%)             |Prélèvement forfaitaire unique              |
+|**Rémunération nette totale**|**Salaire net + dividendes nets**           |
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+Le simulateur affiche également les **avantages et inconvénients** de chaque scénario (protection sociale, optimisation fiscale, complexité administrative).
 
-**Edit a file directly in GitHub**
+-----
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Deux décisions produit clés
 
-**Use GitHub Codespaces**
+### La réglette salaire / dividendes
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+La plupart des simulateurs demandent de saisir un pourcentage, de valider, et de relancer le calcul. Ce n'est pas de l'exploration, c'est de la ressaisie.
 
-## What technologies are used for this project?
+La réglette résout ça : un seul geste fait recalculer l'intégralité des résultats en temps réel. En 30 secondes, on peut comparer une dizaine de scénarios et trouver le point d'équilibre qui correspond à sa situation. C'est le composant central de l'expérience — sans lui, l'outil ne serait qu'un calculateur de plus.
 
-This project is built with:
+### Le lien de partage
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Ce calcul, on ne le fait pas seul. On le montre à son expert-comptable pour valider. On l'envoie à son conjoint pour décider ensemble. On le partage dans un groupe Slack de freelances pour avoir un deuxième avis.
 
-## How can I deploy this project?
+Le bouton "Partager" génère un lien qui encode l'intégralité de la simulation — chiffre d'affaires, charges, répartition. Le destinataire arrive directement sur les résultats, sans ressaisie. Un détail d'implémentation, une vraie différence d'usage.
 
-Simply open [Lovable](https://lovable.dev/projects/9c2338b2-21fd-4926-b99d-cd3fa9567c45) and click on Share -> Publish.
+L'implémentation est volontairement stateless : les paramètres sont encodés directement dans l'URL, sans backend ni base de données. Le lien n'expire jamais, et aucune donnée financière n'est stockée sur un serveur.
 
-## Can I connect a custom domain to my Lovable project?
+-----
 
-Yes, you can!
+## Stack technique
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- **Frontend** : React + Tailwind CSS
+- **Builder** : [Lovable](https://lovable.dev)
+- **Déploiement** : Vercel
+- **Domaine** : [sasu-is-simple.fr](https://www.sasu-is-simple.fr)
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+-----
+
+## Parti pris produit
+
+La rémunération en SASU IS est un sujet dense et anxiogène pour la plupart des indépendants. Le choix d'un design volontairement accessible — ton direct, interface épurée, résultats immédiats — est une décision produit : réduire la friction pour que quelqu'un sans formation comptable puisse comprendre et agir.
+
+Ce projet illustre mon workflow de développement : de l'idée au déploiement en moins d'un week-end, en partant d'un vrai problème personnel.
+
+-----
+
+## Limitations connues
+
+- Les taux utilisés sont ceux en vigueur en 2025 (France)
+- Le simulateur ne prend pas en compte les cas particuliers : ACRE, régime des impatriés, gérance minoritaire
+- Les résultats sont arrondis à l'euro près
+
+> ⚠️ **Ces calculs sont indicatifs et ne remplacent pas les conseils d'un expert-comptable agréé.**
+
+-----
+
+## Auteur
+
+Construit par [Alexandre Darmon](https://www.alexdarmon.net) — AI Product Manager.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Alexandre%20Darmon-blue?logo=linkedin)](https://www.linkedin.com/in/alexdarmon/)
