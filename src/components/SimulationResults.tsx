@@ -112,7 +112,7 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
   const corporateTaxRate = 0.15; // 15% jusqu'à 42 500€, puis 25%
   const employerChargesRate = 0.42; // Approximation charges patronales
   const employeeChargesRate = 0.22; // Approximation charges salariales
-  const flatTaxRate = 0.30; // PFU sur dividendes
+  const flatTaxRate = 0.314; // PFU sur dividendes
   const abatementRate = 0.10; // Abattement forfaitaire 10%
   const abatementCap = 14172; // Plafond abattement forfaitaire
 
@@ -172,8 +172,8 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
         description: "Pas de charges patronales ni salariales sur les dividendes, ce qui représente une économie significative par rapport au salaire (environ 64% d'économie sur les charges)."
       },
       {
-        title: "📊 Taux d'imposition fixe (30%)",
-        description: "La flat tax de 30% sur les dividendes offre une prévisibilité parfaite, contrairement au barème progressif de l'IR qui peut atteindre 45% selon vos revenus."
+        title: "📊 Taux d'imposition fixe (31,4%)",
+        description: "La flat tax de 31,4% sur les dividendes offre une prévisibilité parfaite, contrairement au barème progressif de l'IR qui peut atteindre 45% selon vos revenus."
       },
       {
         title: "🎯 Flexibilité de versement",
@@ -216,7 +216,7 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
       },
       {
         title: "📈 Imposition progressive",
-        description: "Soumis au barème progressif de l'IR (jusqu'à 45%) plus les prélèvements sociaux, alors que les dividendes bénéficient d'un taux fixe de 30%."
+        description: "Soumis au barème progressif de l'IR (jusqu'à 45%) plus les prélèvements sociaux, alors que les dividendes bénéficient d'un taux fixe de 31,4%."
       },
       {
         title: "🔒 Moins de flexibilité",
@@ -442,7 +442,7 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
                           <span className="font-medium">{formatNumber(scenario.dividends)} €</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Flat tax (30%)</span>
+                          <span>Flat tax (31,4%)</span>
                           <span className="font-medium">{formatNumber(scenario.dividendTax)} €</span>
                         </div>
                       </div>
