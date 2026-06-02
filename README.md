@@ -1,6 +1,6 @@
 # SASU IS Simple — Simulateur de rémunération dirigeant
 
-**La rémunération d'un président de SASU à l'IS, c'est compliqué. Cet outil, non.**
+**La rémunération d'un président de SASU à l'IS, c'est compliqué. Cet outil, le rend simple.**
 
 ➡️ **[Accéder au simulateur →](https://www.sasu-is-simple.fr)**
 
