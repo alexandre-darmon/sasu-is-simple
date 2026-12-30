@@ -175,7 +175,7 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
     disadvantages = [
       {
         title: "Pas de protection sociale",
-        description: "Aucune couverture maladie, accident du travail, ou assurance chômage. Vous devez souscrire à une couverture privée ou rester affilié au régime général."
+        description: "Aucune couverture maladie ou accident du travail. Vous devez souscrire à une couverture privée ou rester affilié au régime général."
       },
       {
         title: "Pas de droits retraite",
@@ -190,7 +190,7 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
     advantages = [
       {
         title: "Protection sociale maximale",
-        description: "Couverture complète\u00a0: maladie, maternité, accident du travail, chômage, et formation professionnelle. Sécurité maximale pour vous et votre famille."
+        description: "Couverture du régime général\u00a0: maladie, maternité, accident du travail et formation professionnelle. En revanche, un président de SASU ne cotise pas à l'assurance chômage."
       },
       {
         title: "Droits retraite complets",

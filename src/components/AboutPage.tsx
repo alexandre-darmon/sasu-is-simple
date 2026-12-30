@@ -44,7 +44,7 @@ const FAQ = [
   {
     question: "Comment optimiser ma rémunération en SASU à l'IS\u00a0?",
     answer:
-      "Pour optimiser votre rémunération en SASU soumise à l'IS, vous devez trouver le bon équilibre entre salaire et dividendes. Le salaire génère des charges sociales (environ 64\u00a0% du brut) mais est déductible de l'IS. Les dividendes sont soumis à la flat tax de 31,4\u00a0% mais n'ont pas de charges sociales. Notre simulateur calcule automatiquement le mix optimal selon votre situation.",
+      "Pour optimiser votre rémunération en SASU soumise à l'IS, vous devez trouver le bon équilibre entre salaire et dividendes. Le salaire génère des charges sociales (environ 64\u00a0% du brut) mais est déductible de l'IS. Les dividendes sont soumis à la flat tax de 31,4\u00a0% mais n'ont pas de charges sociales. Notre simulateur recalcule votre rémunération nette à chaque déplacement du curseur, pour comparer les répartitions.",
   },
   {
     question: "Quelle est la différence entre salaire et dividendes en SASU\u00a0?",
@@ -54,12 +54,12 @@ const FAQ = [
   {
     question: "Puis-je me verser uniquement des dividendes en SASU\u00a0?",
     answer:
-      "Oui, vous pouvez vous verser uniquement des dividendes en SASU. Cependant, cette stratégie présente des inconvénients\u00a0: aucun droit à la retraite, pas d'assurance chômage, IS plus élevé (car pas de charges déductibles), et pas d'abattement forfaitaire de 10\u00a0%. Dans la plupart des cas, un mix salaire/dividendes est plus avantageux fiscalement et socialement.",
+      "Oui, vous pouvez vous verser uniquement des dividendes en SASU. Cependant, cette stratégie présente des inconvénients\u00a0: aucun droit à la retraite, IS plus élevé (car pas de charges déductibles), et pas d'abattement forfaitaire de 10\u00a0%. Dans la plupart des cas, un mix salaire/dividendes est plus avantageux fiscalement et socialement.",
   },
   {
     question: "Comment calculer l'impôt sur les sociétés pour ma SASU\u00a0?",
     answer:
-      "L'impôt sur les sociétés est calculé sur le bénéfice imposable de votre SASU. Le taux est de 15\u00a0% jusqu'à 42\u00a0500\u00a0€ de bénéfice (si CA < 10\u00a0M€), puis 25\u00a0% au-delà. Le bénéfice imposable\u00a0= Chiffre d'affaires - Charges déductibles (dont les salaires et charges sociales). Notre simulateur intègre automatiquement ces taux pour calculer votre situation optimale.",
+      "L'impôt sur les sociétés est calculé sur le bénéfice imposable de votre SASU. Le taux est de 15\u00a0% jusqu'à 42\u00a0500\u00a0€ de bénéfice (si CA < 10\u00a0M€), puis 25\u00a0% au-delà. Le bénéfice imposable\u00a0= Chiffre d'affaires - Charges déductibles (dont les salaires et charges sociales). Notre simulateur intègre automatiquement ces taux pour calculer votre rémunération nette.",
   },
   {
     question: "Quels sont les taux de charges sociales en SASU\u00a0?",
