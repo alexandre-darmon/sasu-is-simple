@@ -5,6 +5,7 @@ import SimulationForm from "@/components/SimulationForm";
 import SimulationResults from "@/components/SimulationResults";
 import AboutPage from "@/components/AboutPage";
 import { AuthorWordmark, ProductMark } from "@/components/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
 
 // URL parameters validation schema
 const urlParamsSchema = z.object({
@@ -85,15 +86,16 @@ const Index = () => {
   return (
     <Tabs.Root defaultValue="simulation" className="flex min-h-screen flex-col">
       <header className="border-b bg-background">
-        <div className="page flex flex-wrap items-center justify-between gap-x-6">
+        <div className="page flex flex-wrap items-center gap-x-6">
           <div className="flex items-center gap-3 py-3">
             <ProductMark className="h-9 w-9" />
             <span className="text-lg font-medium tracking-title">SASU IS Simple</span>
           </div>
-          <Tabs.List className="-mb-px flex gap-5 self-end" aria-label="Navigation principale">
+          <Tabs.List className="order-last -mb-px flex basis-full gap-5 self-end sm:order-none sm:ml-auto sm:basis-auto" aria-label="Navigation principale">
             <Tabs.Trigger value="simulation" className={tabClass}>Simulation</Tabs.Trigger>
             <Tabs.Trigger value="about" className={tabClass}>À propos</Tabs.Trigger>
           </Tabs.List>
+          <ThemeToggle className="-mr-3 ml-auto sm:ml-0" />
         </div>
       </header>
 

@@ -11,8 +11,19 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     
     <!-- Theme Color for Mobile Browsers -->
-    <meta name="theme-color" content="#FAFAFD" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFD" />
+    <script>
+      // Applied before first paint. Same storage key and class as next-themes (src/App.tsx).
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) { /* storage blocked: follow the system */ }
+        if (theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", "#0A0A0C");
+        }
+      })();
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     

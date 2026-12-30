@@ -10,9 +10,9 @@ export const ProductMark = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export const AuthorWordmark = ({ className }: { className?: string }) => (
-  <picture>
-    <source srcSet={wordmarkDark} media="(prefers-color-scheme: dark)" />
-    <img src={wordmark} alt="alex darmon" className={className} />
-  </picture>
+export const AuthorWordmark = ({ className = "" }: { className?: string }) => (
+  <>
+    <img src={wordmark} alt="alex darmon" className={`dark:hidden ${className}`} />
+    <img src={wordmarkDark} alt="alex darmon" className={`hidden dark:block ${className}`} />
+  </>
 );
