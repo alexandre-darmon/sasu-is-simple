@@ -268,14 +268,6 @@ const Euros = ({ value }: { value: number }) => (
   <span className="whitespace-nowrap">{formatEuros(value)}&nbsp;€</span>
 );
 
-// Same colour for an amount in the breakdown bar and in its ledger total.
-const DIVIDENDS_COLOR = "bg-zone-4";
-const SALARY_COLOR = "bg-zone-2";
-
-const Swatch = ({ color }: { color: string }) => (
-  <span className={`inline-block h-2.5 w-2.5 shrink-0 forced-color-adjust-none ${color}`} aria-hidden="true" />
-);
-
 interface LedgerLine {
   label: string;
   value: number;
@@ -283,14 +275,7 @@ interface LedgerLine {
   monthly?: boolean;
 }
 
-interface LedgerProps {
-  title: string;
-  color: string;
-  lines: LedgerLine[];
-  total: LedgerLine;
-}
-
-const Ledger = ({ title, color, lines, total }: LedgerProps) => (
+const Ledger = ({ title, lines, total }: { title: string; lines: LedgerLine[]; total: LedgerLine }) => (
   <section className="flex min-w-0 flex-col p-5 sm:p-7">
     <h3 className="text-lg font-medium tracking-title">{title}</h3>
     <dl className="mt-4 flex grow flex-col text-[0.9375rem] tabular-nums">
@@ -310,15 +295,12 @@ const Ledger = ({ title, color, lines, total }: LedgerProps) => (
         </div>
       ))}
       <div className="mt-auto pt-3">
-        <div className="flex flex-wrap md:min-h-16 items-baseline gap-x-4 border-t border-foreground pt-3 font-medium">
+        <div className="flex flex-wrap md:min-h-16 lg:max-xl:min-h-[5.375rem] items-baseline gap-x-4 border-t border-foreground pt-3 font-medium">
           <dt className="grow basis-28">
-            <span className="flex items-baseline gap-2">
-              <Swatch color={color} />
-              {total.label}
-            </span>
+            {total.label}
             {total.monthly && <Monthly value={total.value} />}
           </dt>
-          <dd className="ml-auto text-lg"><Euros value={total.value} /></dd>
+          <dd className="ml-auto text-2xl tracking-title text-brand-text"><Euros value={total.value} /></dd>
         </div>
       </div>
     </dl>
@@ -438,8 +420,8 @@ const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
   const scenario = calculateScenario(data.result, data.salaryPercentage);
 
   const breakdown = [
-    { label: "Dividendes nets", value: scenario.netDividends, color: DIVIDENDS_COLOR },
-    { label: "Salaire net", value: scenario.netSalaryAfterTax, color: SALARY_COLOR },
+    { label: "Dividendes nets", value: scenario.netDividends, color: "bg-zone-4" },
+    { label: "Salaire net", value: scenario.netSalaryAfterTax, color: "bg-zone-2" },
     { label: "Charges sociales", value: scenario.employerCharges + scenario.employeeCharges, color: "bg-muted-foreground" },
     { label: "Impôts", value: scenario.corporateTax + scenario.incomeTax + scenario.dividendTax, color: "bg-muted-foreground/50" },
   ];
@@ -476,7 +458,7 @@ const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
           {breakdown.map(({ label, value, color }) => (
             <div key={label}>
               <dt className="meta flex items-center gap-2">
-                <Swatch color={color} />
+                <span className={`h-2.5 w-2.5 shrink-0 forced-color-adjust-none ${color}`} aria-hidden="true" />
                 {label}
               </dt>
               <dd className="mt-1 text-xl font-medium tracking-title"><Euros value={value} /></dd>
@@ -489,7 +471,6 @@ const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
         {scenario.dividends > 0 && (
           <Ledger
             title="Dividendes"
-            color={DIVIDENDS_COLOR}
             lines={[
               { label: `Base dividendes (${100 - data.salaryPercentage}\u00a0%)`, value: data.result * ((100 - data.salaryPercentage) / 100), kind: "subtotal" },
               { label: "Impôt sur les sociétés", value: scenario.corporateTax, kind: "deduction" },
@@ -502,7 +483,6 @@ const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
         {scenario.grossSalary > 0 && (
           <Ledger
             title="Salaire"
-            color={SALARY_COLOR}
             lines={[
               { label: `Base salaire (${data.salaryPercentage}\u00a0%)`, value: data.result * (data.salaryPercentage / 100), kind: "subtotal" },
               { label: "Charges patronales (42\u00a0%)", value: scenario.employerCharges, kind: "deduction" },
