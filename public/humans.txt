@@ -1,6 +1,6 @@
 /* TEAM */
 Project: SASU IS Simple
-Site: https://www.sasu-is-simple.com
+Site: https://www.sasu-is-simple.fr
 Description: Simulateur gratuit pour optimiser la rémunération en SASU
 Location: France
 

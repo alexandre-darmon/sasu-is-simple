@@ -1,12 +1,12 @@
 # Robots.txt for SASU IS Simple
-# https://www.sasu-is-simple.com
+# https://www.sasu-is-simple.fr
 
 # Allow all search engines
 User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://www.sasu-is-simple.com/sitemap.xml
+Sitemap: https://www.sasu-is-simple.fr/sitemap.xml
 
 # Specific crawlers
 User-agent: Googlebot
