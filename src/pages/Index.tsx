@@ -102,7 +102,7 @@ const Index = () => {
       <main className="grow">
         <Tabs.Content value="simulation" tabIndex={-1} className="outline-none">
           <div className="page py-10 sm:py-14">
-            <p className="meta">SASU à l'IS · Taux 2026 · Gratuit</p>
+            <p className="meta">SASU à l'IS</p>
             <h1 className="mt-3 max-w-[18ch] text-[min(2.125rem,12vw)] font-semibold leading-[1.08] tracking-display sm:text-[2.9375rem]">
               Salaire ou dividendes&nbsp;? Déplacez le curseur.
             </h1>
