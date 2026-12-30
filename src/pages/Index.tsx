@@ -65,7 +65,7 @@ const Index = () => {
         annualRevenue: validatedParams.annualRevenue || 0,
         annualExpenses: validatedParams.annualExpenses || 0,
         result: 0,
-        salaryPercentage: validatedParams.salaryPercentage || 30,
+        salaryPercentage: validatedParams.salaryPercentage ?? 30,
       };
 
       // Calculate annual revenue if billing daily

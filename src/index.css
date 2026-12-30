@@ -146,6 +146,18 @@
   }
 }
 
+/* No spin buttons: they collide with the unit shown inside the field. */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 /* Windows high contrast flattens backgrounds and shows transparent borders. */
 @media (forced-colors: active) {
   [role="radio"][data-state="checked"] {
