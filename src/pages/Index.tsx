@@ -81,7 +81,7 @@ const Index = () => {
   }, []);
 
   const tabClass =
-    "focus-ring h-11 border-b-2 sm:h-[60px] border-transparent px-1 text-[0.9375rem] text-body transition-colors hover:text-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground";
+    "focus-ring h-11 border-b-2 sm:h-[60px] sm:focus-visible:-outline-offset-2 border-transparent px-1 text-[0.9375rem] text-body transition-colors hover:text-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground";
 
   return (
     <Tabs.Root defaultValue="simulation" className="flex min-h-screen flex-col">

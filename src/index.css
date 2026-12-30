@@ -127,6 +127,14 @@
     }
   }
 
+  /* Fixed columns, aligned with the two ledgers below: amounts stay put as the slider moves. */
+  @media (min-width: 48rem) and (max-width: 79.99rem) {
+    .breakdown {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3.5rem;
+    }
+  }
+
   @media (min-width: 80rem) {
     .breakdown {
       grid-template-columns: repeat(4, minmax(0, 1fr));

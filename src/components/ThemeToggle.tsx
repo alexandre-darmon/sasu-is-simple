@@ -11,8 +11,9 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
 
   // Colour of the browser bar on mobile. index.html sets the initial value.
   useEffect(() => {
+    if (resolvedTheme !== "dark" && resolvedTheme !== "light") return; // still "system" on the first render
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#0A0A0C" : "#FAFAFD");
-  }, [isDark]);
+  }, [isDark, resolvedTheme]);
 
   return (
     <button

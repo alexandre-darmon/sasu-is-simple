@@ -12,7 +12,7 @@ export const ProductMark = ({ className }: { className?: string }) => (
 
 export const AuthorWordmark = ({ className = "" }: { className?: string }) => (
   <>
-    <img src={wordmark} alt="alex darmon" className={`dark:hidden ${className}`} />
-    <img src={wordmarkDark} alt="alex darmon" className={`hidden dark:block ${className}`} />
+    <img src={wordmark} alt="alex darmon" loading="lazy" className={`dark:hidden ${className}`} />
+    <img src={wordmarkDark} alt="alex darmon" loading="lazy" className={`hidden dark:block ${className}`} />
   </>
 );

@@ -113,16 +113,16 @@ const AboutPage = () => (
       <table className="w-full text-left">
         <thead>
           <tr className="meta">
-            <th scope="col" className="pb-3 font-normal">Tranche de revenu imposable</th>
-            <th scope="col" className="pb-3 text-right font-normal sm:text-left">Taux</th>
-            <th aria-hidden="true" className="hidden w-2/5 sm:table-cell" />
+            <th scope="col" className="pb-3 pr-4 font-normal">Tranche de revenu imposable</th>
+            <th scope="col" className="pb-3 text-right font-normal sm:pr-6 sm:text-left">Taux</th>
+            <th aria-hidden="true" className="hidden w-[30%] sm:table-cell" />
           </tr>
         </thead>
         <tbody className="tabular-nums">
           {BRACKETS.map(({ range, rate, color }) => (
             <tr key={range} className="border-t">
               <td className="py-3 pr-4 text-body">{range}</td>
-              <td className="whitespace-nowrap py-3 text-right font-medium sm:text-left">{rate}&nbsp;%</td>
+              <td className="whitespace-nowrap py-3 text-right font-medium sm:pr-6 sm:text-left">{rate}&nbsp;%</td>
               <td aria-hidden="true" className="hidden sm:table-cell">
                 <div className={`h-4 ${color}`} style={{ width: `max(2px, ${(rate / 45) * 100}%)` }} />
               </td>

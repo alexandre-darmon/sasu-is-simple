@@ -289,7 +289,7 @@ interface LedgerProps {
 const Ledger = ({ title, color, lines, total }: LedgerProps) => (
   <section className="flex min-w-0 flex-col p-5 sm:p-7">
     <h3 className="text-lg font-medium tracking-title">{title}</h3>
-    <dl className="mt-4 flex grow flex-col text-[0.9375rem] tabular-nums">
+    <dl className="mt-4 text-[0.9375rem] tabular-nums">
       {lines.map(({ label, value, kind, monthly }) => (
         <div
           key={label}
@@ -305,16 +305,16 @@ const Ledger = ({ title, color, lines, total }: LedgerProps) => (
           </dd>
         </div>
       ))}
-      <div className="mt-auto pt-3">
-        <div className="flex flex-wrap md:min-h-16 lg:max-xl:min-h-[5.375rem] items-baseline gap-x-4 border-t border-foreground pt-3 font-medium">
-          <dt className="grow basis-28">
-            {total.label}
-            {total.monthly && <Monthly value={total.value} />}
-          </dt>
-          <dd className={`ml-auto text-2xl tracking-title ${color}`}><Euros value={total.value} /></dd>
-        </div>
-      </div>
     </dl>
+    <div className="mt-auto pt-3 text-[0.9375rem] tabular-nums">
+      <dl className="flex flex-wrap md:min-h-16 lg:max-xl:min-h-[5.375rem] items-baseline gap-x-4 border-t border-foreground pt-3 font-medium">
+        <dt className="grow basis-28">
+          {total.label}
+          {total.monthly && <Monthly value={total.value} />}
+        </dt>
+        <dd className={`ml-auto text-2xl tracking-title ${color}`}><Euros value={total.value} /></dd>
+      </dl>
+    </div>
   </section>
 );
 

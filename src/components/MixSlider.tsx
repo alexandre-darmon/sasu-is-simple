@@ -11,11 +11,11 @@ const MixSlider = ({ salaryPercentage, onChange }: MixSliderProps) => (
   <div>
     <div className="flex items-end justify-between">
       <div>
-        <div className="meta">Dividendes</div>
+        <div className="meta text-body">Dividendes</div>
         <div className="text-2xl font-medium tabular-nums tracking-title">{100 - salaryPercentage}&nbsp;%</div>
       </div>
       <div className="text-right">
-        <div className="meta">Salaire</div>
+        <div className="meta text-body">Salaire</div>
         <div className="text-2xl font-medium tabular-nums tracking-title">{salaryPercentage}&nbsp;%</div>
       </div>
     </div>
