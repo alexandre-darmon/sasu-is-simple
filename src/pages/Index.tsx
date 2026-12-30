@@ -133,10 +133,9 @@ const Index = () => {
             href="https://www.linkedin.com/in/alexdarmon"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Conçu par Alex Darmon, profil LinkedIn"
-            className="focus-ring flex min-h-11 shrink-0 items-center gap-2.5"
+            aria-label="Alex Darmon, profil LinkedIn"
+            className="focus-ring flex min-h-11 shrink-0 items-center"
           >
-            <span className="meta">Conçu par</span>
             <AuthorWordmark className="h-[19px] w-auto" />
           </a>
         </div>
