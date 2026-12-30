@@ -44,14 +44,6 @@ export default {
 					DEFAULT: 'hsl(var(--accent))',
 					foreground: 'hsl(var(--accent-foreground))'
 				},
-				success: {
-					DEFAULT: 'hsl(var(--success))',
-					foreground: 'hsl(var(--success-foreground))'
-				},
-				warning: {
-					DEFAULT: 'hsl(var(--warning))',
-					foreground: 'hsl(var(--warning-foreground))'
-				},
 				popover: {
 					DEFAULT: 'hsl(var(--popover))',
 					foreground: 'hsl(var(--popover-foreground))'
@@ -69,9 +61,31 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				brand: {
+					DEFAULT: 'hsl(var(--brand))',
+					text: 'hsl(var(--brand-text))'
+				},
+				surface: 'hsl(var(--surface))',
+				body: 'hsl(var(--body))',
+				zone: {
+					1: 'var(--zone-1)',
+					2: 'var(--zone-2)',
+					3: 'var(--zone-3)',
+					4: 'var(--zone-4)',
+					5: 'var(--zone-5)'
 				}
 			},
+			fontFamily: {
+				sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				mono: ['"Geist Mono"', 'ui-monospace', 'monospace']
+			},
+			letterSpacing: {
+				display: '-0.035em',
+				title: '-0.02em'
+			},
 			borderRadius: {
+				banner: '16px',
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'

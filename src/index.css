@@ -2,116 +2,169 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Tokens from github.com/alexandre-darmon/branding (tokens/tokens.css), as HSL for shadcn/ui. */
+
+@font-face { font-family: "Geist"; font-weight: 400; font-display: swap; src: url("./assets/fonts/Geist-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 500; font-display: swap; src: url("./assets/fonts/Geist-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 600; font-display: swap; src: url("./assets/fonts/Geist-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 400; font-display: swap; src: url("./assets/fonts/GeistMono-Regular.woff2") format("woff2"); }
 
 @layer base {
   :root {
-    --background: 240 10% 98%;
-    --foreground: 224 15% 15%;
+    color-scheme: light;
 
+    --brand: 262.3 82.1% 62.7%; /* #8C52EE, same in light and dark */
+    --brand-text: 259.8 76.3% 58.6%; /* #7A45E6, small text and links */
+
+    --background: 240 42.9% 98.6%; /* #FAFAFD */
+    --surface: 280 13% 95.5%; /* #F4F2F5 */
     --card: 0 0% 100%;
-    --card-foreground: 224 15% 15%;
-
     --popover: 0 0% 100%;
-    --popover-foreground: 224 15% 15%;
+    --border: 265.7 14.3% 90.4%; /* #E6E3EA */
+    --input: 265 8% 58%; /* 3:1 on the page, so fields read as fields */
 
-    --primary: 220 90% 45%;
+    --foreground: 0 0% 3.9%; /* #0A0A0A */
+    --body: 240 3.6% 38.6%; /* #5F5F66 */
+    --muted-foreground: 240 2.3% 42.9%; /* #6B6B70 */
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+
+    --primary: var(--brand);
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 15% 95%;
-    --secondary-foreground: 224 15% 15%;
-
-    --muted: 220 15% 96%;
-    --muted-foreground: 220 10% 45%;
-
-    --accent: 200 70% 50%;
-    --accent-foreground: 0 0% 100%;
-
-    --success: 142 76% 36%;
-    --success-foreground: 0 0% 100%;
-
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
+    --secondary: var(--surface);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--surface);
+    --accent: var(--surface);
+    --accent-foreground: var(--foreground);
+    --destructive: 0 63.9% 45%; /* status-stop #D64545, darkened so white text passes AA */
     --destructive-foreground: 0 0% 100%;
+    --ring: var(--brand);
 
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 220 90% 45%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 224 15% 8%;
-    --foreground: 220 15% 95%;
-
-    --card: 224 15% 10%;
-    --card-foreground: 220 15% 95%;
-
-    --popover: 224 15% 10%;
-    --popover-foreground: 220 15% 95%;
-
-    --primary: 220 90% 55%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 224 15% 15%;
-    --secondary-foreground: 220 15% 95%;
-
-    --muted: 224 15% 15%;
-    --muted-foreground: 220 10% 60%;
-
-    --accent: 200 70% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --success: 142 76% 46%;
-    --success-foreground: 0 0% 100%;
-
-    --warning: 38 92% 60%;
-    --warning-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: var(--surface);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--brand);
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
+    --sidebar-accent: var(--surface);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--brand);
 
-@layer base {
+    --glow-a: #e0dff0;
+    --glow-b: #e9e7f2;
+    --zone-1: #beacf2;
+    --zone-2: #ac93ec;
+    --zone-3: #9b76eb;
+    --zone-4: #8c52ee;
+    --zone-5: #713dc5;
+
+    --radius: 0.75rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+
+      --brand-text: 258.5 82.5% 77.6%; /* #B497F5 */
+
+      --background: 240 9.1% 4.3%; /* #0A0A0C */
+      --surface: 240 5.3% 7.5%; /* #121214 */
+      --card: 240 5.3% 7.5%;
+      --popover: 240 5.3% 7.5%;
+      --border: 240 6.2% 15.9%; /* #26262B */
+      --input: 240 5% 40%;
+
+      --foreground: 240 4.8% 95.9%; /* #F4F4F5 */
+      --body: 240 5% 64.9%; /* #A1A1AA */
+      --muted-foreground: 240 3.7% 57.3%; /* #8E8E96 */
+
+      --glow-a: #1e1a2e;
+      --glow-b: #15131f;
+      --zone-1: #584583;
+      --zone-2: #7053ae;
+      --zone-3: #8c52ee;
+      --zone-4: #9e7aef;
+      --zone-5: #b798ff;
+    }
+  }
+
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
+  }
+
+  /* Mono = metadata: normal case, separated by " · ". */
+  .meta {
+    @apply font-mono text-[0.8125rem] leading-5 text-muted-foreground;
+  }
+
+  .glow {
+    background: radial-gradient(
+        circle at 100% 0%,
+        var(--glow-a) 0%,
+        color-mix(in srgb, var(--glow-b) 60%, transparent) 30%,
+        transparent 60%
+      ),
+      hsl(var(--surface));
+  }
+
+  /* In rem, so that columns collapse when the browser font size is raised. */
+  .breakdown {
+    @apply grid gap-4;
+  }
+
+  @media (min-width: 22rem) {
+    .breakdown {
+      grid-template-columns: auto auto;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .breakdown {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+  }
+
+  /* The ▮ cursor, waiting for input. */
+  .cursor {
+    @apply inline-block h-[0.84em] w-[0.42em] bg-brand;
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      animation: none;
+    }
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Windows high contrast flattens backgrounds and shows transparent borders. */
+@media (forced-colors: active) {
+  [role="radio"][data-state="checked"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  [role="tab"][data-state="inactive"] {
+    border-bottom-color: Canvas;
   }
 }
