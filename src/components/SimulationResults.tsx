@@ -1,14 +1,14 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import MixSlider from "@/components/MixSlider";
+import { formatNumber } from "@/lib/utils";
 import { SimulationData } from "@/pages/Index";
-import { TrendingUp, DollarSign, Percent, Share2, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { ChevronDown, Link2 } from "lucide-react";
 
 interface SimulationResultsProps {
   data: SimulationData;
+  onChange: (data: SimulationData) => void;
 }
 
 interface AdvantageDisadvantage {
@@ -17,9 +17,6 @@ interface AdvantageDisadvantage {
 }
 
 interface ScenarioResult {
-  name: string;
-  icon: React.ReactNode;
-  color: string;
   corporateTax: number;
   employerCharges: number;
   grossSalary: number;
@@ -36,12 +33,7 @@ interface ScenarioResult {
   taxableIncome: number;
 }
 
-const formatNumber = (value: number): string => {
-  return new Intl.NumberFormat("fr-FR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
-};
+const formatEuros = (value: number): string => formatNumber(value, { maximumFractionDigits: 0 });
 
 // Fonction pour calculer l'IR progressif
 const calculateProgressiveIncomeTax = (taxableIncome: number): number => {
@@ -168,98 +160,93 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
   if (salaryPercentage === 0) {
     advantages = [
       {
-        title: "💰 Charges sociales minimales",
-        description: "Pas de charges patronales ni salariales sur les dividendes, ce qui représente une économie significative par rapport au salaire (environ 64% d'économie sur les charges)."
+        title: "Charges sociales minimales",
+        description: "Pas de charges patronales ni salariales sur les dividendes, ce qui représente une économie significative par rapport au salaire (environ 64\u00a0% d'économie sur les charges)."
       },
       {
-        title: "📊 Taux d'imposition fixe (31,4%)",
-        description: "La flat tax de 31,4% sur les dividendes offre une prévisibilité parfaite, contrairement au barème progressif de l'IR qui peut atteindre 45% selon vos revenus."
+        title: "Taux d'imposition fixe (31,4\u00a0%)",
+        description: "La flat tax de 31,4\u00a0% sur les dividendes offre une prévisibilité parfaite, contrairement au barème progressif de l'IR qui peut atteindre 45\u00a0% selon vos revenus."
       },
       {
-        title: "🎯 Flexibilité de versement",
+        title: "Flexibilité de versement",
         description: "Vous choisissez quand et combien verser en dividendes selon vos besoins de trésorerie, contrairement au salaire qui doit être versé mensuellement."
       }
     ];
     disadvantages = [
       {
-        title: "⚠️ Pas de protection sociale",
+        title: "Pas de protection sociale",
         description: "Aucune couverture maladie, accident du travail, ou assurance chômage. Vous devez souscrire à une couverture privée ou rester affilié au régime général."
       },
       {
-        title: "🚫 Pas de droits retraite",
+        title: "Pas de droits retraite",
         description: "Aucune cotisation retraite, ce qui réduit vos droits futurs. Il faudra cotiser volontairement ou constituer une épargne retraite privée."
       },
       {
-        title: "🔍 Risque en cas de contrôle fiscal",
+        title: "Risque en cas de contrôle fiscal",
         description: "L'administration peut requalifier les dividendes en rémunération si elle estime que vous ne vous versez aucun salaire pour votre travail effectif."
       }
     ];
   } else if (salaryPercentage === 100) {
     advantages = [
       {
-        title: "🛡️ Protection sociale maximale",
-        description: "Couverture complète : maladie, maternité, accident du travail, chômage, et formation professionnelle. Sécurité maximale pour vous et votre famille."
+        title: "Protection sociale maximale",
+        description: "Couverture complète\u00a0: maladie, maternité, accident du travail, chômage, et formation professionnelle. Sécurité maximale pour vous et votre famille."
       },
       {
-        title: "🏦 Droits retraite complets",
+        title: "Droits retraite complets",
         description: "Cotisations maximales pour la retraite de base et complémentaire, vous permettant de constituer des droits importants pour votre future pension."
       },
       {
-        title: "📋 Simplicité administrative",
+        title: "Simplicité administrative",
         description: "Gestion simplifiée avec uniquement des bulletins de paie à produire, pas de gestion de dividendes ni d'assemblées générales à organiser."
       }
     ];
     disadvantages = [
       {
-        title: "💸 Charges sociales élevées",
-        description: "Environ 64% de charges totales (patronales + salariales) sur le salaire brut, ce qui réduit significativement votre net disponible."
+        title: "Charges sociales élevées",
+        description: "Environ 64\u00a0% de charges totales (patronales + salariales) sur le salaire brut, ce qui réduit significativement votre net disponible."
       },
       {
-        title: "📈 Imposition progressive",
-        description: "Soumis au barème progressif de l'IR (jusqu'à 45%) plus les prélèvements sociaux, alors que les dividendes bénéficient d'un taux fixe de 31,4%."
+        title: "Imposition progressive",
+        description: "Soumis au barème progressif de l'IR (jusqu'à 45\u00a0%) plus les prélèvements sociaux, alors que les dividendes bénéficient d'un taux fixe de 31,4\u00a0%."
       },
       {
-        title: "🔒 Moins de flexibilité",
+        title: "Moins de flexibilité",
         description: "Obligation de verser le salaire chaque mois, même si l'entreprise traverse des difficultés temporaires de trésorerie."
       }
     ];
   } else {
     advantages = [
       {
-        title: "⚖️ Équilibre optimal",
+        title: "Équilibre optimal",
         description: "Combine les avantages du salaire (protection sociale) et des dividendes (optimisation fiscale) pour maximiser votre rémunération nette totale."
       },
       {
-        title: "🛡️ Protection sociale partielle",
+        title: "Protection sociale partielle",
         description: "Maintien d'une couverture sociale de base grâce au salaire, tout en optimisant la fiscalité avec une part de dividendes."
       },
       {
-        title: "💡 Optimisation fiscale",
+        title: "Optimisation fiscale",
         description: "Stratégie recommandée par les experts-comptables pour équilibrer sécurité sociale et optimisation fiscale selon votre situation personnelle."
       }
     ];
     disadvantages = [
       {
-        title: "📄 Complexité administrative",
-        description: "Gestion double : bulletins de paie ET procédures de distribution de dividendes (AG, PV, déclarations fiscales spécifiques)."
+        title: "Complexité administrative",
+        description: "Gestion double\u00a0: bulletins de paie ET procédures de distribution de dividendes (AG, PV, déclarations fiscales spécifiques)."
       },
       {
-        title: "💸 Charges sociales partielles",
+        title: "Charges sociales partielles",
         description: "Bien qu'optimisées, vous payez toujours des charges sociales sur la partie salaire, ce qui représente un coût non négligeable."
       },
       {
-        title: "🔄 Gestion mixte des revenus",
+        title: "Gestion mixte des revenus",
         description: "Nécessite une planification financière plus complexe car vos revenus proviennent de deux sources avec des modalités différentes."
       }
     ];
   }
 
   return {
-    name: salaryPercentage === 0 ? "100% Dividendes" : 
-          salaryPercentage === 100 ? "100% Salaire" :
-          `${salaryPercentage}% Salaire + ${100 - salaryPercentage}% Dividendes`,
-    icon: <TrendingUp className="h-5 w-5" />,
-    color: "primary",
     corporateTax,
     employerCharges,
     grossSalary,
@@ -277,30 +264,96 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
   };
 };
 
-const SimulationResults = ({ data }: SimulationResultsProps) => {
+const Euros = ({ value }: { value: number }) => (
+  <span className="whitespace-nowrap">{formatEuros(value)}&nbsp;€</span>
+);
+
+// One colour per share, for the bar and the amounts: all are readable as large text.
+const DIVIDENDS_COLOR = "text-zone-5";
+const SALARY_COLOR = "text-zone-3";
+
+interface LedgerLine {
+  label: string;
+  value: number;
+  kind?: "deduction" | "subtotal" | "info";
+  monthly?: boolean;
+}
+
+interface LedgerProps {
+  title: string;
+  color: string;
+  lines: LedgerLine[];
+  total: LedgerLine;
+}
+
+const Ledger = ({ title, color, lines, total }: LedgerProps) => (
+  <section className="flex min-w-0 flex-col p-5 sm:p-7">
+    <h3 className="text-lg font-medium tracking-title">{title}</h3>
+    <dl className="mt-4 text-[0.9375rem] tabular-nums">
+      {lines.map(({ label, value, kind, monthly }) => (
+        <div
+          key={label}
+          className={`flex flex-wrap items-baseline gap-x-4 py-1.5 ${kind === "subtotal" ? "" : "text-body"}`}
+        >
+          <dt className="grow basis-28">
+            {label}
+            {monthly && <Monthly value={value} />}
+          </dt>
+          <dd className="ml-auto">
+            {kind === "deduction" && "−\u00a0"}
+            <Euros value={value} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <div className="mt-auto pt-3 text-[0.9375rem] tabular-nums">
+      <dl className="flex flex-wrap md:min-h-16 lg:max-xl:min-h-[5.375rem] items-baseline gap-x-4 border-t border-foreground pt-3 font-medium">
+        <dt className="grow basis-28">
+          {total.label}
+          {total.monthly && <Monthly value={total.value} />}
+        </dt>
+        <dd className={`ml-auto text-2xl tracking-title ${color}`}><Euros value={total.value} /></dd>
+      </dl>
+    </div>
+  </section>
+);
+
+const Monthly = ({ value }: { value: number }) => (
+  <span className="meta block font-normal">{formatEuros(value / 12)}&nbsp;€/mois</span>
+);
+
+interface ArgumentsProps {
+  title: string;
+  sign: string;
+  signClass: string;
+  items: AdvantageDisadvantage[];
+}
+
+const Arguments = ({ title, sign, signClass, items }: ArgumentsProps) => (
+  <section className="min-w-0 p-5 sm:p-7">
+    <h3 className="text-lg font-medium tracking-title">{title}</h3>
+    <div className="mt-2 divide-y">
+      {items.map((item) => (
+        <Collapsible key={item.title}>
+          <CollapsibleTrigger className="focus-ring group flex min-h-12 w-full items-center gap-3 py-2 text-left text-[0.9375rem]">
+            <span className={`w-3 shrink-0 text-center font-mono text-lg leading-none ${signClass}`} aria-hidden="true">{sign}</span>
+            <span className="min-w-0 grow hyphens-auto break-words">{item.title}</span>
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
+              aria-hidden="true"
+            />
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <p className="max-w-[60ch] pb-4 pl-6 text-[0.9375rem] leading-relaxed text-body">{item.description}</p>
+          </CollapsibleContent>
+        </Collapsible>
+      ))}
+    </div>
+  </section>
+);
+
+const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
   const { toast } = useToast();
-  const [expandedAdvantages, setExpandedAdvantages] = useState<Set<number>>(new Set());
-  const [expandedDisadvantages, setExpandedDisadvantages] = useState<Set<number>>(new Set());
-
-  const toggleAdvantage = (index: number) => {
-    const newExpanded = new Set(expandedAdvantages);
-    if (newExpanded.has(index)) {
-      newExpanded.delete(index);
-    } else {
-      newExpanded.add(index);
-    }
-    setExpandedAdvantages(newExpanded);
-  };
-
-  const toggleDisadvantage = (index: number) => {
-    const newExpanded = new Set(expandedDisadvantages);
-    if (newExpanded.has(index)) {
-      newExpanded.delete(index);
-    } else {
-      newExpanded.add(index);
-    }
-    setExpandedDisadvantages(newExpanded);
-  };
 
   const handleShare = async () => {
     const params = new URLSearchParams();
@@ -316,210 +369,145 @@ const SimulationResults = ({ data }: SimulationResultsProps) => {
     try {
       await navigator.clipboard.writeText(shareUrl);
       toast({
-        title: " ✅ Lien copié !",
-        description: "Le lien de partage a été copié dans le presse-papier.",
-        className: "bg-green-50 border-green-200 text-green-800",
+        title: "Lien copié",
+        description: "Il ouvre cette simulation, avec vos chiffres et votre répartition.",
       });
     } catch (err) {
       toast({
-        title: "Erreur",
-        description: "Impossible de copier le lien. Veuillez réessayer.",
+        title: "Le lien n'a pas été copié",
+        description: "Votre navigateur a refusé l'accès au presse-papier. Réessayez.",
         variant: "destructive",
       });
     }
   };
 
+  const isUntouched = !data.annualExpenses && !data.dailyRate && !data.workDays;
+
+  const handleExample = () => {
+    onChange({ ...data, billingType: "annual", annualRevenue: 100000, annualExpenses: 20000, result: 80000 });
+    // The button disappears: hand focus to the slider, which announces the split.
+    document.querySelector<HTMLElement>('[role="slider"]')?.focus({ preventScroll: true });
+  };
+
+  const slider = (
+    <section className="glow border-b p-5 sm:p-7" aria-label="Répartition entre dividendes et salaire">
+      <MixSlider
+        salaryPercentage={data.salaryPercentage}
+        onChange={(salaryPercentage) => onChange({ ...data, salaryPercentage })}
+      />
+    </section>
+  );
+
   if (data.result <= 0) {
     return (
-      <Card>
-        <CardContent className="pt-6 text-center text-muted-foreground">
-          😊 Renseignez vos données pour voir les résultats de simulation
-        </CardContent>
-      </Card>
+      <div className="overflow-hidden rounded-banner border bg-card">
+        {slider}
+        <div className="p-5 sm:p-7">
+          <div className="meta">Rémunération nette totale</div>
+          {data.annualRevenue > 0 ? (
+            <p className="mt-3 max-w-[60ch] text-body">
+              Vos charges couvrent tout votre chiffre d'affaires&nbsp;: il ne reste rien à répartir.
+            </p>
+          ) : (
+            <>
+              <p className="mt-3 max-w-[60ch] text-body">
+                Renseignez votre chiffre d'affaires et vos charges&nbsp;: le net s'affiche ici.
+              </p>
+              {isUntouched && (
+                <Button variant="outline" className="mt-5 h-11 whitespace-normal bg-card" onClick={handleExample}>
+                  Essayer avec 100&nbsp;000&nbsp;€ de CA
+                </Button>
+              )}
+            </>
+          )}
+        </div>
+      </div>
     );
   }
 
   const scenario = calculateScenario(data.result, data.salaryPercentage);
 
+  const breakdown = [
+    { label: "Dividendes nets", value: scenario.netDividends, color: DIVIDENDS_COLOR },
+    { label: "Salaire net", value: scenario.netSalaryAfterTax, color: SALARY_COLOR },
+    { label: "Charges sociales", value: scenario.employerCharges + scenario.employeeCharges, color: "text-body" },
+    { label: "Impôts", value: scenario.corporateTax + scenario.incomeTax + scenario.dividendTax, color: "text-neutral-weak" },
+  ];
+
   return (
-    <div className="space-y-6">
-      <Card className="border-l-4 border-l-primary">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <CardTitle className="text-lg">{scenario.name}</CardTitle>
-            </div>
-            <div className="text-right">
-              <div className="text-2xl font-bold text-foreground">
-                🤑 {formatNumber(scenario.totalPackage)} €
-              </div>
-              <div className="text-sm text-muted-foreground">
-                Rémunération nette totale
-              </div>
-              <div className="text-xs text-muted-foreground mt-1">
-                🏢 <span className="font-bold">{formatNumber(Math.round(calculateEquivalentGrossSalary(scenario.totalPackage)))} €</span><br />
-                Mon salaire brut si j'étais salarié
-              </div>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <div className="flex justify-between items-center">
-                <h4 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">
-                  Détail des calculs
-                </h4>
-                <Button 
-                  onClick={handleShare} 
-                  variant="outline" 
-                  size="sm"
-                  className="flex items-center gap-2"
-                >
-                  <Share2 className="h-4 w-4" />
-                  Partager
-                </Button>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch min-h-[300px]">
-                {scenario.grossSalary > 0 && (
-                  <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-300 flex flex-col">
-                    <h5 className="font-medium text-blue-800 mb-3">🏢 Salaire</h5>
-                    <div className="space-y-2 text-sm flex flex-col justify-between h-full">
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span>Base salaire ({data.salaryPercentage}%)</span>
-                          <span className="font-medium">{formatNumber(data.result * (data.salaryPercentage / 100))} €</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>Charges patronales (42%)</span>
-                          <span className="font-medium">{formatNumber(scenario.employerCharges)} €</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>Salaire brut ({formatNumber(Math.round(scenario.grossSalary / 12))}€/mois)</span>
-                          <span className="font-medium">{formatNumber(scenario.grossSalary)} €</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>Charges salariales (22%)</span>
-                          <span className="font-medium">{formatNumber(scenario.employeeCharges)} €</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>Salaire net ({formatNumber(Math.round(scenario.netSalary / 12))}€/mois)</span>
-                          <span className="font-medium">{formatNumber(scenario.netSalary)} €</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>Base imposable</span>
-                          <span className="font-medium">{formatNumber(scenario.taxableIncome)} €</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>Impôt sur le revenu</span>
-                          <span className="font-medium">{formatNumber(scenario.incomeTax)} €</span>
-                        </div>
-                      </div>
-                      <div className="flex justify-between border-t border-blue-200 pt-2 font-bold mt-auto mb-3">
-                        <span>Salaire net après impôt ({formatNumber(Math.round(scenario.netSalaryAfterTax / 12))}€/mois)</span>
-                        <span className="whitespace-nowrap">{formatNumber(scenario.netSalaryAfterTax)}&nbsp;€</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                
-                {scenario.dividends > 0 && (
-                  <div className="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-300 flex flex-col">
-                    <h5 className="font-medium text-purple-800 mb-3">💸 Dividendes</h5>
-                    <div className="space-y-2 text-sm flex flex-col justify-between h-full">
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span>Base dividendes ({100 - data.salaryPercentage}%)</span>
-                          <span className="font-medium">{formatNumber(data.result * ((100 - data.salaryPercentage) / 100))} €</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>Impôt sur les sociétés</span>
-                          <span className="font-medium">{formatNumber(scenario.corporateTax)} €</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>Dividendes bruts</span>
-                          <span className="font-medium">{formatNumber(scenario.dividends)} €</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>Flat tax (31,4%)</span>
-                          <span className="font-medium">{formatNumber(scenario.dividendTax)} €</span>
-                        </div>
-                      </div>
-                      <div className="flex justify-between border-t border-purple-200 pt-2 font-bold mt-auto">
-                        <span>Dividendes nets</span>
-                        <span>{formatNumber(scenario.netDividends)} €</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+    <div className="overflow-hidden rounded-banner border bg-card">
+      {slider}
 
-              {/* Section Avantages et Inconvénients */}
-              <div className="mt-6">
-                <h4 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground mb-4">
-                  Avantages et inconvénients
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-300">
-                    <h5 className="font-medium text-green-800 mb-3">✅ Avantages</h5>
-                    <div className="space-y-2">
-                      {scenario.advantages.map((advantage, index) => (
-                        <Collapsible
-                          key={index}
-                          open={expandedAdvantages.has(index)}
-                          onOpenChange={() => toggleAdvantage(index)}
-                        >
-                          <CollapsibleTrigger className="flex items-center justify-between w-full text-left p-2 hover:bg-green-100 rounded transition-colors">
-                            <span className="text-sm font-medium">{advantage.title}</span>
-                            <ChevronDown 
-                              className={`h-4 w-4 text-green-600 transition-transform ${
-                                expandedAdvantages.has(index) ? 'rotate-180' : ''
-                              }`} 
-                            />
-                          </CollapsibleTrigger>
-                          <CollapsibleContent className="px-2 pb-2">
-                            <p className="text-xs text-green-700 mt-1 leading-relaxed">
-                              {advantage.description}
-                            </p>
-                          </CollapsibleContent>
-                        </Collapsible>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-300">
-                    <h5 className="font-medium text-red-800 mb-3">⚠️ Inconvénients</h5>
-                    <div className="space-y-2">
-                      {scenario.disadvantages.map((disadvantage, index) => (
-                        <Collapsible
-                          key={index}
-                          open={expandedDisadvantages.has(index)}
-                          onOpenChange={() => toggleDisadvantage(index)}
-                        >
-                          <CollapsibleTrigger className="flex items-center justify-between w-full text-left p-2 hover:bg-red-100 rounded transition-colors">
-                            <span className="text-sm font-medium">{disadvantage.title}</span>
-                            <ChevronDown 
-                              className={`h-4 w-4 text-red-600 transition-transform ${
-                                expandedDisadvantages.has(index) ? 'rotate-180' : ''
-                              }`} 
-                            />
-                          </CollapsibleTrigger>
-                          <CollapsibleContent className="px-2 pb-2">
-                            <p className="text-xs text-red-700 mt-1 leading-relaxed">
-                              {disadvantage.description}
-                            </p>
-                          </CollapsibleContent>
-                        </Collapsible>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <section className="border-b p-5 sm:p-7">
+        <div className="flex flex-wrap items-start gap-2">
+          <h2 className="meta grow basis-32">Rémunération nette totale</h2>
+          <Button onClick={handleShare} variant="outline" className="-mt-3 h-11 min-w-11 shrink-0 gap-2 bg-card px-3 sm:px-4">
+            <Link2 className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">Partager</span>
+          </Button>
+        </div>
+        <div className="mt-2 text-[min(2.75rem,12.5vw)] sm:mt-1 font-medium leading-none tracking-display sm:text-[min(4rem,80px)]">
+          <Euros value={scenario.totalPackage} />
+        </div>
+        <p className="mt-4 text-body">
+          L'équivalent d'un salaire brut de{" "}
+          <span className="font-medium text-foreground">
+            <Euros value={Math.round(calculateEquivalentGrossSalary(scenario.totalPackage))} />
+          </span>{" "}
+          si vous étiez salarié.
+        </p>
 
+        <div className="mt-7 flex h-8 gap-0.5" aria-hidden="true">
+          {breakdown.map(({ label, value, color }) => (
+            value > 0 && <div key={label} className={`min-w-0.5 bg-current forced-color-adjust-none ${color}`} style={{ flex: `${value} 1 0` }} />
+          ))}
+        </div>
+        <dl className="breakdown mt-4">
+          {breakdown.map(({ label, value, color }) => (
+            <div key={label}>
+              <dt className="meta">{label}</dt>
+              <dd className={`mt-1 text-2xl font-medium tracking-title ${color}`}><Euros value={value} /></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div className="grid divide-y border-b md:grid-cols-2 md:divide-x md:divide-y-0">
+        {scenario.dividends > 0 && (
+          <Ledger
+            title="Dividendes"
+            color={DIVIDENDS_COLOR}
+            lines={[
+              { label: `Base dividendes (${100 - data.salaryPercentage}\u00a0%)`, value: data.result * ((100 - data.salaryPercentage) / 100), kind: "subtotal" },
+              { label: "Impôt sur les sociétés", value: scenario.corporateTax, kind: "deduction" },
+              { label: "Dividendes bruts", value: scenario.dividends, kind: "subtotal" },
+              { label: "Flat tax (31,4\u00a0%)", value: scenario.dividendTax, kind: "deduction" },
+            ]}
+            total={{ label: "Dividendes nets", value: scenario.netDividends }}
+          />
+        )}
+        {scenario.grossSalary > 0 && (
+          <Ledger
+            title="Salaire"
+            color={SALARY_COLOR}
+            lines={[
+              { label: `Base salaire (${data.salaryPercentage}\u00a0%)`, value: data.result * (data.salaryPercentage / 100), kind: "subtotal" },
+              { label: "Charges patronales (42\u00a0%)", value: scenario.employerCharges, kind: "deduction" },
+              { label: "Salaire brut", value: scenario.grossSalary, kind: "subtotal", monthly: true },
+              { label: "Charges salariales (22\u00a0%)", value: scenario.employeeCharges, kind: "deduction" },
+              { label: "Salaire net avant impôt", value: scenario.netSalary, kind: "subtotal", monthly: true },
+              { label: "Base imposable", value: scenario.taxableIncome, kind: "info" },
+              { label: "Impôt sur le revenu", value: scenario.incomeTax, kind: "deduction" },
+            ]}
+            total={{ label: "Salaire net après impôt", value: scenario.netSalaryAfterTax, monthly: true }}
+          />
+        )}
+      </div>
+
+      <div className="grid divide-y md:grid-cols-2 md:divide-x md:divide-y-0">
+        <Arguments title="Avantages" sign="+" signClass="text-brand-text" items={scenario.advantages} />
+        <Arguments title="Inconvénients" sign="−" signClass="text-muted-foreground" items={scenario.disadvantages} />
+      </div>
     </div>
   );
 };

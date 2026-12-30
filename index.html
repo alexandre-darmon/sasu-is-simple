@@ -6,12 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     
+    <!-- Fonts of the headline and body: without them the headline re-wraps after first paint -->
+    <link rel="preload" href="/src/assets/fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
     <!-- Theme Color for Mobile Browsers -->
-    <meta name="theme-color" content="#3b82f6" />
+    <meta name="theme-color" content="#FAFAFD" />
+    <script>
+      // Applied before first paint. Same storage key and class as next-themes (src/App.tsx).
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) { /* storage blocked: follow the system */ }
+        if (theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", "#0A0A0C");
+        }
+      })();
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     
@@ -95,7 +111,7 @@
           "name": "Comment optimiser ma rémunération en SASU à l'IS ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pour optimiser votre rémunération en SASU soumise à l'IS, vous devez trouver le bon équilibre entre salaire et dividendes. Le salaire génère des charges sociales (environ 64% du brut) mais est déductible de l'IS. Les dividendes sont soumis à la flat tax de 30% mais n'ont pas de charges sociales. Notre simulateur calcule automatiquement le mix optimal selon votre situation."
+            "text": "Pour optimiser votre rémunération en SASU soumise à l'IS, vous devez trouver le bon équilibre entre salaire et dividendes. Le salaire génère des charges sociales (environ 64% du brut) mais est déductible de l'IS. Les dividendes sont soumis à la flat tax de 31,4% mais n'ont pas de charges sociales. Notre simulateur calcule automatiquement le mix optimal selon votre situation."
           }
         },
         {
@@ -103,7 +119,7 @@
           "name": "Quelle est la différence entre salaire et dividendes en SASU ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Le salaire est soumis aux charges sociales (42% patronales + 22% salariales) et à l'impôt sur le revenu progressif, mais il est déductible de l'impôt sur les sociétés. Les dividendes sont prélevés sur le bénéfice net après IS (15% ou 25%) et sont soumis à la flat tax de 30% (12,8% IR + 17,2% prélèvements sociaux). Les dividendes ne donnent pas de droits à la retraite."
+            "text": "Le salaire est soumis aux charges sociales (42% patronales + 22% salariales) et à l'impôt sur le revenu progressif, mais il est déductible de l'impôt sur les sociétés. Les dividendes sont prélevés sur le bénéfice net après IS (15% ou 25%) et sont soumis à la flat tax de 31,4% (12,8% IR + 18,6% prélèvements sociaux). Les dividendes ne donnent pas de droits à la retraite."
           }
         },
         {
