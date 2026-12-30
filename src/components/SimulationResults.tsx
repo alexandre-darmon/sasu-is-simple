@@ -404,16 +404,13 @@ const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
         {slider}
         <div className="p-5 sm:p-7">
           <div className="meta">Rémunération nette totale</div>
-          <div className="mt-2 text-[min(2.75rem,12.5vw)] font-medium leading-none sm:text-[min(4rem,80px)]" aria-hidden="true">
-            <span className="cursor" />
-          </div>
           {data.annualRevenue > 0 ? (
-            <p className="mt-6 max-w-[48ch] text-body">
+            <p className="mt-3 max-w-[60ch] text-body">
               Vos charges couvrent tout votre chiffre d'affaires&nbsp;: il ne reste rien à répartir.
             </p>
           ) : (
             <>
-              <p className="mt-6 max-w-[48ch] text-body">
+              <p className="mt-3 max-w-[60ch] text-body">
                 Renseignez votre chiffre d'affaires et vos charges&nbsp;: le net s'affiche ici.
               </p>
               {isUntouched && (

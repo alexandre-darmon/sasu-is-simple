@@ -144,24 +144,6 @@
   .focus-ring {
     @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
   }
-
-  /* The ▮ cursor, waiting for input. */
-  .cursor {
-    @apply inline-block h-[0.84em] w-[0.42em] bg-brand;
-    animation: blink 1.1s steps(1) infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cursor {
-      animation: none;
-    }
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
 }
 
 /* Windows high contrast flattens backgrounds and shows transparent borders. */
