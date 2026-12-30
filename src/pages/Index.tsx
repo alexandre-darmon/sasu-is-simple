@@ -105,7 +105,7 @@ const Index = () => {
               Salaire ou dividendes&nbsp;? Déplacez le curseur.
             </h1>
             <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-body">
-              Le simulateur de rémunération du président de SASU. Changez la répartition, votre net se recalcule aussitôt.
+              Le simulateur de rémunération du président de SASU à l'impôt sur les sociétés. Changez la répartition, votre net se recalcule aussitôt.
             </p>
 
             <div className="mt-10 grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
