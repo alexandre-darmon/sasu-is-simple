@@ -82,7 +82,7 @@ Ce projet illustre mon workflow de développement : de l'idée au déploiement e
 
 ## Limitations connues
 
-- Les taux utilisés sont ceux en vigueur en 2025 (France)
+- Les taux utilisés sont ceux en vigueur en 2026 (France)
 - Le simulateur ne prend pas en compte les cas particuliers : ACRE, régime des impatriés, gérance minoritaire
 - Les résultats sont arrondis à l'euro près
 
