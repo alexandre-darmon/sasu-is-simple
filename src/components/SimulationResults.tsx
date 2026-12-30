@@ -69,7 +69,7 @@ const calculateProgressiveIncomeTax = (taxableIncome: number): number => {
 // Fonction pour calculer le salaire brut équivalent à partir de la rémunération nette totale
 const calculateEquivalentGrossSalary = (totalNetRemuneration: number): number => {
   const abatementRate = 0.10;
-  const abatementCap = 14172;
+  const abatementCap = 14555;
   const employeeChargesRate = 0.22;
   
   // Résolution itérative pour trouver le net imposable
@@ -114,7 +114,7 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
   const employeeChargesRate = 0.22; // Approximation charges salariales
   const flatTaxRate = 0.314; // PFU sur dividendes
   const abatementRate = 0.10; // Abattement forfaitaire 10%
-  const abatementCap = 14172; // Plafond abattement forfaitaire
+  const abatementCap = 14555; // Plafond abattement forfaitaire (revenus 2025)
 
   // Barème progressif IR 2026 (1 part)
   const calculateProgressiveIncomeTax = (taxableIncome: number): number => {
