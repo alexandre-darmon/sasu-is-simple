@@ -56,6 +56,7 @@
     --zone-3: #9b76eb;
     --zone-4: #8c52ee;
     --zone-5: #713dc5;
+    --neutral-weak: #8e8e96;
 
     --radius: 0.75rem;
   }
@@ -84,6 +85,7 @@
       --zone-3: #8c52ee;
       --zone-4: #9e7aef;
       --zone-5: #b798ff;
+      --neutral-weak: #6b6b70;
     }
   }
 

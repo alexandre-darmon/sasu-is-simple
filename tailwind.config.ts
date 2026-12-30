@@ -68,6 +68,7 @@ export default {
 				},
 				surface: 'hsl(var(--surface))',
 				body: 'hsl(var(--body))',
+				'neutral-weak': 'var(--neutral-weak)',
 				zone: {
 					1: 'var(--zone-1)',
 					2: 'var(--zone-2)',

@@ -268,6 +268,10 @@ const Euros = ({ value }: { value: number }) => (
   <span className="whitespace-nowrap">{formatEuros(value)}&nbsp;€</span>
 );
 
+// One colour per share, for the bar and the amounts: all are readable as large text.
+const DIVIDENDS_COLOR = "text-zone-5";
+const SALARY_COLOR = "text-zone-3";
+
 interface LedgerLine {
   label: string;
   value: number;
@@ -275,7 +279,14 @@ interface LedgerLine {
   monthly?: boolean;
 }
 
-const Ledger = ({ title, lines, total }: { title: string; lines: LedgerLine[]; total: LedgerLine }) => (
+interface LedgerProps {
+  title: string;
+  color: string;
+  lines: LedgerLine[];
+  total: LedgerLine;
+}
+
+const Ledger = ({ title, color, lines, total }: LedgerProps) => (
   <section className="flex min-w-0 flex-col p-5 sm:p-7">
     <h3 className="text-lg font-medium tracking-title">{title}</h3>
     <dl className="mt-4 flex grow flex-col text-[0.9375rem] tabular-nums">
@@ -300,7 +311,7 @@ const Ledger = ({ title, lines, total }: { title: string; lines: LedgerLine[]; t
             {total.label}
             {total.monthly && <Monthly value={total.value} />}
           </dt>
-          <dd className="ml-auto text-2xl tracking-title text-brand-text"><Euros value={total.value} /></dd>
+          <dd className={`ml-auto text-2xl tracking-title ${color}`}><Euros value={total.value} /></dd>
         </div>
       </div>
     </dl>
@@ -420,10 +431,10 @@ const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
   const scenario = calculateScenario(data.result, data.salaryPercentage);
 
   const breakdown = [
-    { label: "Dividendes nets", value: scenario.netDividends, color: "bg-zone-4" },
-    { label: "Salaire net", value: scenario.netSalaryAfterTax, color: "bg-zone-2" },
-    { label: "Charges sociales", value: scenario.employerCharges + scenario.employeeCharges, color: "bg-muted-foreground" },
-    { label: "Impôts", value: scenario.corporateTax + scenario.incomeTax + scenario.dividendTax, color: "bg-muted-foreground/50" },
+    { label: "Dividendes nets", value: scenario.netDividends, color: DIVIDENDS_COLOR },
+    { label: "Salaire net", value: scenario.netSalaryAfterTax, color: SALARY_COLOR },
+    { label: "Charges sociales", value: scenario.employerCharges + scenario.employeeCharges, color: "text-body" },
+    { label: "Impôts", value: scenario.corporateTax + scenario.incomeTax + scenario.dividendTax, color: "text-neutral-weak" },
   ];
 
   return (
@@ -451,17 +462,14 @@ const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
 
         <div className="mt-7 flex h-8 gap-0.5" aria-hidden="true">
           {breakdown.map(({ label, value, color }) => (
-            value > 0 && <div key={label} className={`min-w-0.5 forced-color-adjust-none ${color}`} style={{ flex: `${value} 1 0` }} />
+            value > 0 && <div key={label} className={`min-w-0.5 bg-current forced-color-adjust-none ${color}`} style={{ flex: `${value} 1 0` }} />
           ))}
         </div>
         <dl className="breakdown mt-4">
           {breakdown.map(({ label, value, color }) => (
             <div key={label}>
-              <dt className="meta flex items-center gap-2">
-                <span className={`h-2.5 w-2.5 shrink-0 forced-color-adjust-none ${color}`} aria-hidden="true" />
-                {label}
-              </dt>
-              <dd className="mt-1 text-xl font-medium tracking-title"><Euros value={value} /></dd>
+              <dt className="meta">{label}</dt>
+              <dd className={`mt-1 text-2xl font-medium tracking-title ${color}`}><Euros value={value} /></dd>
             </div>
           ))}
         </dl>
@@ -471,6 +479,7 @@ const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
         {scenario.dividends > 0 && (
           <Ledger
             title="Dividendes"
+            color={DIVIDENDS_COLOR}
             lines={[
               { label: `Base dividendes (${100 - data.salaryPercentage}\u00a0%)`, value: data.result * ((100 - data.salaryPercentage) / 100), kind: "subtotal" },
               { label: "Impôt sur les sociétés", value: scenario.corporateTax, kind: "deduction" },
@@ -483,6 +492,7 @@ const SimulationResults = ({ data, onChange }: SimulationResultsProps) => {
         {scenario.grossSalary > 0 && (
           <Ledger
             title="Salaire"
+            color={SALARY_COLOR}
             lines={[
               { label: `Base salaire (${data.salaryPercentage}\u00a0%)`, value: data.result * (data.salaryPercentage / 100), kind: "subtotal" },
               { label: "Charges patronales (42\u00a0%)", value: scenario.employerCharges, kind: "deduction" },
