@@ -8,7 +8,7 @@
   
   <!-- Homepage / Simulateur -->
   <url>
-    <loc>https://www.sasu-is-simple.com/</loc>
+    <loc>https://www.sasu-is-simple.fr/</loc>
     <lastmod>2025-10-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -16,7 +16,7 @@
   
   <!-- About Page -->
   <url>
-    <loc>https://www.sasu-is-simple.com/#about</loc>
+    <loc>https://www.sasu-is-simple.fr/#about</loc>
     <lastmod>2025-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -24,7 +24,7 @@
   
   <!-- Simulation Section -->
   <url>
-    <loc>https://www.sasu-is-simple.com/#simulation</loc>
+    <loc>https://www.sasu-is-simple.fr/#simulation</loc>
     <lastmod>2025-10-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
