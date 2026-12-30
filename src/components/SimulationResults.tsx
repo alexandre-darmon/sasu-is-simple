@@ -45,15 +45,15 @@ const formatNumber = (value: number): string => {
 
 // Fonction pour calculer l'IR progressif
 const calculateProgressiveIncomeTax = (taxableIncome: number): number => {
-  if (taxableIncome <= 11294) return 0;
-  
+  if (taxableIncome <= 11600) return 0;
+
   let tax = 0;
   const brackets = [
-    { min: 0, max: 11294, rate: 0 },
-    { min: 11294, max: 28797, rate: 0.11 },
-    { min: 28797, max: 82341, rate: 0.30 },
-    { min: 82341, max: 177106, rate: 0.41 },
-    { min: 177106, max: Infinity, rate: 0.45 }
+    { min: 0, max: 11600, rate: 0 },
+    { min: 11600, max: 29579, rate: 0.11 },
+    { min: 29579, max: 84577, rate: 0.30 },
+    { min: 84577, max: 181917, rate: 0.41 },
+    { min: 181917, max: Infinity, rate: 0.45 }
   ];
 
   for (const bracket of brackets) {
@@ -69,7 +69,7 @@ const calculateProgressiveIncomeTax = (taxableIncome: number): number => {
 // Fonction pour calculer le salaire brut équivalent à partir de la rémunération nette totale
 const calculateEquivalentGrossSalary = (totalNetRemuneration: number): number => {
   const abatementRate = 0.10;
-  const abatementCap = 14172;
+  const abatementCap = 14555;
   const employeeChargesRate = 0.22;
   
   // Résolution itérative pour trouver le net imposable
@@ -114,19 +114,19 @@ const calculateScenario = (result: number, salaryPercentage: number): ScenarioRe
   const employeeChargesRate = 0.22; // Approximation charges salariales
   const flatTaxRate = 0.314; // PFU sur dividendes
   const abatementRate = 0.10; // Abattement forfaitaire 10%
-  const abatementCap = 14172; // Plafond abattement forfaitaire
+  const abatementCap = 14555; // Plafond abattement forfaitaire (revenus 2025)
 
-  // Barème progressif IR 2024 (1 part)
+  // Barème progressif IR 2026 (1 part)
   const calculateProgressiveIncomeTax = (taxableIncome: number): number => {
-    if (taxableIncome <= 11294) return 0;
-    
+    if (taxableIncome <= 11600) return 0;
+
     let tax = 0;
     const brackets = [
-      { min: 0, max: 11294, rate: 0 },
-      { min: 11294, max: 28797, rate: 0.11 },
-      { min: 28797, max: 82341, rate: 0.30 },
-      { min: 82341, max: 177106, rate: 0.41 },
-      { min: 177106, max: Infinity, rate: 0.45 }
+      { min: 0, max: 11600, rate: 0 },
+      { min: 11600, max: 29579, rate: 0.11 },
+      { min: 29579, max: 84577, rate: 0.30 },
+      { min: 84577, max: 181917, rate: 0.41 },
+      { min: 181917, max: Infinity, rate: 0.45 }
     ];
 
     for (const bracket of brackets) {

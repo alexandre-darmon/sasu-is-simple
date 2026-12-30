@@ -106,7 +106,7 @@ const AboutPage = () => {
                 </div>
                 <div className="flex justify-between">
                   <span>Abattement forfaitaire :</span>
-                  <Badge variant="outline">10% (max 14 172€)</Badge>
+                  <Badge variant="outline">10% (max 14 555€)</Badge>
                 </div>
               </div>
             </div>
@@ -120,23 +120,23 @@ const AboutPage = () => {
                 <span className="font-medium">Taux d'imposition</span>
               </div>
               <div className="grid grid-cols-2 gap-4 text-muted-foreground">
-                <span>Jusqu'à 11 294 €</span>
+                <span>Jusqu'à 11 600 €</span>
                 <span>0 %</span>
               </div>
               <div className="grid grid-cols-2 gap-4 text-muted-foreground">
-                <span>De 11 295 € à 28 797 €</span>
+                <span>De 11 601 € à 29 579 €</span>
                 <span>11 %</span>
               </div>
               <div className="grid grid-cols-2 gap-4 text-muted-foreground">
-                <span>De 28 798 € à 82 341 €</span>
+                <span>De 29 580 € à 84 577 €</span>
                 <span>30 %</span>
               </div>
               <div className="grid grid-cols-2 gap-4 text-muted-foreground">
-                <span>De 82 342 € à 177 106 €</span>
+                <span>De 84 578 € à 181 917 €</span>
                 <span>41 %</span>
               </div>
               <div className="grid grid-cols-2 gap-4 text-muted-foreground">
-                <span>Au-delà de 177 106 €</span>
+                <span>Au-delà de 181 917 €</span>
                 <span>45 %</span>
               </div>
             </div>
